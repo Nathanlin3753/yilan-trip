@@ -1,0 +1,711 @@
+﻿<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>宜蘭三天兩夜旅遊行程（12/19–12/21）</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+:root{--paper:#f6f4ef;--card:#fff;--pine:#1a3642;--pine2:#2c5164;--amber:#c96a1b;--amber-l:#fbefe2;--ink:#1d2427;--mute:#5d686e;--line:#ddd8cb;--red:#b53f35;--green:#245946;--r:16px;--sh:0 6px 22px rgba(26,54,66,.08)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang TC","Microsoft JhengHei","Noto Sans TC",sans-serif;background:var(--paper);color:var(--ink);line-height:1.7;-webkit-font-smoothing:antialiased}
+a{color:var(--pine);text-decoration:none}
+h1,h2,h3{font-family:"Noto Serif TC","Songti TC",Georgia,serif;letter-spacing:.02em}
+.hero{background:linear-gradient(135deg,#102631,var(--pine) 60%,var(--pine2));color:#fff;padding:56px 20px 44px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 85% 15%,rgba(201,106,27,.35),transparent 48%);pointer-events:none}
+.wrap{max-width:1080px;margin:0 auto;position:relative;z-index:1}
+.kicker{color:#f2b273;font-size:.8rem;letter-spacing:.3em}
+.hero h1{font-size:clamp(1.9rem,6vw,3.2rem);line-height:1.25;margin:10px 0}
+.hero p{opacity:.9;max-width:640px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
+.meta span{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:5px 14px;font-size:.88rem}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+.btn{border:0;cursor:pointer;font:inherit;font-weight:700;padding:10px 18px;border-radius:999px;background:var(--amber);color:#fff}
+.btn.ghost{background:transparent;border:1px solid rgba(255,255,255,.5)}
+nav.top{position:sticky;top:0;z-index:50;background:rgba(246,244,239,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav.top .wrap{display:flex;gap:6px;overflow-x:auto;padding:10px 16px;scrollbar-width:none}
+nav.top a{white-space:nowrap;padding:6px 14px;border-radius:999px;font-size:.92rem;font-weight:600;color:var(--pine)}
+nav.top a:hover,nav.top a.on{background:var(--pine);color:#fff}
+section{padding:46px 16px}
+.sec-h{margin-bottom:22px}
+.sec-h .no{color:var(--amber);font-size:.8rem;letter-spacing:.25em;font-weight:700}
+.sec-h h2{font-size:clamp(1.5rem,4.5vw,2.1rem);color:var(--pine)}
+.sec-h p{color:var(--mute)}
+.grid{display:grid;gap:14px}
+.g3{grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.g2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px;box-shadow:var(--sh)}
+.card h3{color:var(--pine);font-size:1.1rem;margin-bottom:6px}
+.wx .big{font-size:1.9rem;font-weight:800;color:var(--pine)}
+.wx .tag{display:inline-block;background:var(--amber-l);color:var(--amber);font-weight:700;border-radius:8px;padding:2px 10px;font-size:.85rem;margin-top:6px}
+.days-grid{display:grid;gap:16px;grid-template-columns:1fr;align-items:start}
+@media (min-width:960px){#plan .wrap{max-width:1320px}.days-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.day-block{margin-bottom:52px;padding-bottom:4px}
+.days-grid .day-block{margin-bottom:0;padding-bottom:0}
+.day-block:last-child{margin-bottom:0}
+.days-grid .day-banner{margin-bottom:10px;padding:12px 14px;font-size:.96rem;border-radius:12px}
+.days-grid .day-subtitle{margin-bottom:10px;font-size:.94rem;line-height:1.45;font-weight:600}
+.days-grid .tl{margin-left:6px;padding-left:14px}
+.days-grid .stop{margin-bottom:10px}
+.days-grid .stop::before{left:-22px;width:9px;height:9px;top:6px}
+.days-grid .stop .t{font-size:.85rem}
+.days-grid .stop p{font-size:.88rem;line-height:1.45;margin-top:2px}
+.days-grid .nav{margin-top:3px;font-size:.78rem;padding:2px 10px}
+.days-grid .dec{margin:10px 0 0}
+.days-grid .dec h4{margin-bottom:6px;font-size:.92rem}
+.days-grid .dec .grid.g2,.days-grid .dec .g2{grid-template-columns:1fr}
+.days-grid .dec .card{padding:12px}
+.days-grid .dec .card h3{font-size:.98rem;margin-bottom:4px}
+.days-grid .dec .card p{font-size:.86rem;line-height:1.45}
+.days-grid .note{margin:8px 0 0;padding:8px 12px;font-size:.84rem;line-height:1.45}
+.day-banner{background:linear-gradient(90deg,var(--pine),var(--pine2));color:#fff;font-family:"Noto Serif TC","Songti TC",Georgia,serif;font-weight:800;font-size:1.08rem;letter-spacing:.06em;padding:15px 22px;border-radius:14px;margin-bottom:16px;box-shadow:var(--sh)}
+.day-subtitle{margin-bottom:18px;color:var(--pine);font-size:1.12rem;font-weight:600}
+.tl{border-left:3px solid var(--amber);margin-left:8px;padding-left:18px}
+.stop{position:relative;margin-bottom:16px}
+.stop::before{content:"";position:absolute;left:-26px;top:7px;width:11px;height:11px;border-radius:50%;background:var(--amber);border:2px solid var(--paper)}
+.stop .t{font-weight:800;color:var(--amber);font-size:.9rem}
+.stop b{color:var(--pine)}
+.stop p{color:var(--mute);font-size:.93rem}
+.nav{display:inline-block;margin-top:4px;font-size:.82rem;font-weight:700;background:var(--pine);color:#fff;padding:3px 12px;border-radius:999px}
+.nav:hover{background:var(--amber)}
+.dec{margin:16px 0}
+.dec h4{color:var(--amber);margin-bottom:8px}
+.note{background:var(--amber-l);border-left:4px solid var(--amber);padding:12px 16px;border-radius:10px;font-size:.92rem;margin:12px 0}
+.food-bar{position:sticky;top:50px;z-index:20;background:var(--paper);padding:8px 0}
+#q{width:100%;font:inherit;padding:12px 16px;border:2px solid var(--line);border-radius:12px;background:#fff}
+#q:focus{outline:0;border-color:var(--amber)}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:6px 0;scrollbar-width:none}
+.chip{font:inherit;font-size:.86rem;white-space:nowrap;border:1px solid var(--line);background:#fff;border-radius:999px;padding:4px 13px;cursor:pointer;color:var(--pine)}
+.chip.on{background:var(--amber);border-color:var(--amber);color:#fff;font-weight:700}
+.chips.reg .chip.on{background:var(--pine);border-color:var(--pine)}
+#cnt{font-weight:700;color:var(--pine);margin:6px 0 12px}
+.fgrid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(270px,1fr))}
+.fc{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:5px}
+.fc h3{font-size:1.04rem;color:var(--pine)}
+.fc .rg{font-size:.78rem;font-weight:700;color:var(--amber)}
+.tg span{display:inline-block;font-size:.72rem;background:#eef2f4;color:var(--pine);border-radius:6px;padding:1px 8px;margin:0 4px 3px 0}
+.fc .must{font-size:.92rem}
+.fc .hr{font-size:.82rem;color:var(--mute)}
+.warn{font-size:.78rem;background:#fbeae8;color:var(--red);border-radius:6px;padding:2px 8px;font-weight:700;align-self:flex-start}
+.warn.ok{background:#e7f4ea;color:#2e7d32}
+.fc .nav{align-self:flex-start;margin-top:auto}
+.empty{padding:30px;text-align:center;color:var(--mute)}
+ul.plain{list-style:none}
+ul.plain li{padding:5px 0;border-bottom:1px dashed var(--line);font-size:.93rem}
+ul.plain li:last-child{border:0}
+.chk label{display:flex;gap:10px;align-items:flex-start;padding:6px 0;cursor:pointer;font-size:.95rem}
+.chk input{margin-top:6px;accent-color:var(--amber);width:18px;height:18px}
+.chk input:checked+span{text-decoration:line-through;color:var(--mute)}
+.prog{height:8px;background:var(--line);border-radius:8px;overflow:hidden;margin:10px 0 16px}
+.prog i{display:block;height:100%;background:var(--amber);width:0;transition:width .3s}
+footer{background:var(--pine);color:#cfdde4;text-align:center;padding:26px 16px;font-size:.85rem}
+#toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:var(--pine);color:#fff;padding:10px 20px;border-radius:999px;opacity:0;pointer-events:none;transition:.3s;z-index:99}
+#toast.show{opacity:1}
+.modal-bg{position:fixed;inset:0;background:rgba(15,30,38,.55);display:none;align-items:center;justify-content:center;padding:16px;z-index:120;backdrop-filter:blur(3px)}
+.modal-bg.open{display:flex}
+.modal{background:#fff;border-radius:16px;max-width:480px;width:100%;padding:22px 24px;box-shadow:0 20px 50px rgba(0,0,0,.22);position:relative}
+.modal h3{color:var(--pine);font-size:1.15rem;margin-bottom:6px}
+.modal .sub{color:var(--mute);font-size:.88rem;margin-bottom:14px}
+.modal .close{position:absolute;top:14px;right:16px;border:0;background:var(--bg);color:var(--ink);width:30px;height:30px;border-radius:50%;font-size:1.1rem;cursor:pointer}
+.m-item{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:10px;background:var(--bg)}
+.m-item b{display:block;color:var(--pine);font-size:.95rem;margin-bottom:3px}
+.m-item p{font-size:.85rem;color:var(--mute);margin-bottom:8px}
+.m-row{display:flex;gap:8px;flex-wrap:wrap}
+.m-btn{display:inline-block;padding:6px 12px;border-radius:8px;border:1px solid var(--pine);background:var(--pine);color:#fff;font-size:.84rem;text-decoration:none;cursor:pointer}
+.m-btn.alt{background:#fff;color:var(--pine)}
+/* Voting & Proposals */
+.vbar{background:#fff;border-bottom:1px solid var(--line);padding:8px 16px;font-size:.88rem}
+.vbar .wrap{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.vbar-l{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.vbar-name{font-weight:700;color:var(--pine);background:var(--amber-l);padding:2px 10px;border-radius:999px}
+.vbar-btn{border:1px solid var(--line);background:var(--paper);color:var(--pine);padding:3px 10px;border-radius:999px;font-size:.8rem;font-weight:600;cursor:pointer}
+.vbar-btn:hover{border-color:var(--pine)}
+.sync-pill{font-size:.78rem;color:var(--mute);display:inline-flex;align-items:center;gap:5px}
+.fc-act{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto;padding-top:8px;flex-wrap:wrap}
+.fc .fc-act .nav{margin-top:0}
+.vbtn{border:1px solid var(--line);background:var(--paper);color:var(--pine);padding:5px 12px;border-radius:999px;font-size:.82rem;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:5px;transition:.15s}
+.vbtn:hover{border-color:var(--amber);color:var(--amber)}
+.vbtn.voted{background:var(--amber);border-color:var(--amber);color:#fff}
+.voters{font-size:.78rem;color:var(--mute);margin-top:4px;line-height:1.4}
+.rank-list{list-style:none;margin-top:8px}
+.rank-list li{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;padding:8px 0;border-bottom:1px dashed var(--line);font-size:.9rem}
+.rank-list li:last-child{border:0}
+.rank-no{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:var(--pine);color:#fff;font-size:.75rem;font-weight:700;flex-shrink:0;margin-right:6px}
+.rank-no.top{background:var(--amber)}
+.rank-cnt{background:var(--amber-l);color:var(--amber);font-weight:800;padding:2px 9px;border-radius:999px;font-size:.8rem;white-space:nowrap}
+.pform{display:grid;gap:8px;margin-top:10px}
+.pform-row{display:flex;gap:8px;flex-wrap:wrap}
+.pform select,.pform input{padding:9px 12px;border:1px solid var(--line);border-radius:10px;font:inherit;font-size:.9rem;background:#fff}
+.pform input{flex:1;min-width:160px}
+.plist{display:grid;gap:10px;margin-top:14px}
+.pitem{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap}
+.pitem-meta{font-size:.78rem;color:var(--mute);margin-top:2px}
+.pdel{border:0;background:transparent;color:var(--red);font-size:.78rem;cursor:pointer;padding:2px 6px}
+@media (max-width:600px){.day-banner{font-size:1rem;padding:13px 18px}}
+@media print{nav.top,.vbar,.btns,.food-bar,#toast,.modal-bg,.vbtn,.pform{display:none}.hero{background:#fff;color:#000;padding:10px}section{padding:14px 0}.card,.fc{box-shadow:none;break-inside:avoid}.fgrid{display:block}.fc{margin-bottom:6px}.day-block{break-inside:avoid;margin-bottom:28px}}
+</style>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+<div class="kicker">YILAN · LOCAL FOOD EDITION</div>
+<h1>宜蘭三天兩夜<br>在地小吃旅遊誌</h1>
+<p>老攤、巷弄、夜市與深夜炭火，用一張地圖吃透蘭陽。</p>
+<div class="meta"><span>📅 12/19（六）– 12/21（一）</span><span>🚗 竹南 → 南港 LaLaport → 宜蘭</span><span>🏠 基地：宜蘭采舍會館</span></div>
+<div class="btns"><button class="btn" id="copyLine">一鍵複製 LINE 行程</button><button class="btn ghost" onclick="window.print()">列印 / 存 PDF</button><button class="btn ghost" id="shareBtn">分享方式</button></div>
+</div></header>
+
+<nav class="top"><div class="wrap" id="topnav">
+<a href="#weather">天氣總覽</a><a href="#plan">三天行程</a><a href="#vote">🔥 投票與提議</a><a href="#spots">可選景點</a><a href="#food">在地美食庫</a><a href="#night">夜市與消夜</a><a href="#stay">住宿機能</a><a href="#gift">伴手禮</a><a href="#prep">行前清單</a>
+</div></nav>
+<div class="vbar"><div class="wrap">
+<div class="vbar-l"><span>🙋 目前投票身分：</span><span class="vbar-name" id="voterBadge">未設定</span><button class="vbar-btn" id="setVoterBtn">設定 / 切換暱稱</button></div>
+<div class="vbar-l"><span class="sync-pill" id="syncStatus">🟡 連線雲端中...</span><a class="vbar-btn" href="#vote">看票數排行 →</a></div>
+</div></div>
+
+<section id="weather"><div class="wrap">
+<div class="sec-h"><div class="no">01</div><h2>天氣總覽 × 每日節奏</h2><p>三天天氣差很多，行程跟著天氣走。</p></div>
+<div class="grid g3">
+<div class="card wx"><h3>12/19（六）</h3><div class="big">19–25°C</div><p>晴暖・降雨 18%</p><span class="tag">→ 看海戶外</span></div>
+<div class="card wx"><h3>12/20（日）</h3><div class="big">13–18°C</div><p>濕冷・降雨 65%</p><span class="tag">→ 室內＋海鮮＋民宿耍廢</span></div>
+<div class="card wx"><h3>12/21（一）</h3><div class="big">12–18°C</div><p>陰涼</p><span class="tag">→ 平日免排隊：清水地熱／三星</span></div>
+</div>
+<p class="note">天氣為行前預估，出發前一天請再看一次氣象署預報。</p>
+</div></section>
+
+<section id="plan" style="background:#fff"><div class="wrap">
+<div class="sec-h"><div class="no">02</div><h2>三天總覽</h2><p>Day 1–3 一次看完，每個停靠點都附 Google Maps 導航。不泡溫泉、不進蘭陽博物館（僅順遊周邊濕地、烏石港、外澳）。</p></div>
+<div class="days-grid" id="dayPanels"></div>
+</div></section>
+
+<section id="vote"><div class="wrap">
+<div class="sec-h"><div class="no">互動投票 · LIVE</div><h2>🔥 大家想去哪？投票排行 ＆ 自由提議</h2><p>在下方景點或美食卡片直接按「👍 想去 / 想吃」，票數會即時同步給所有人；有名單外想去的點也能直接提議！</p></div>
+<div class="grid g2">
+<div class="card">
+<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+<h3>🏆 即時人氣排行</h3>
+<button class="vbar-btn" id="copyTopBtn">📋 複製高票清單</button>
+</div>
+<div style="margin-top:12px"><b style="color:var(--pine);font-size:.9rem">⚖️ 行程二選一表決</b><ul class="rank-list" id="topChoices"><li style="color:var(--mute)">去上方三天總覽的決策卡投票！</li></ul></div>
+<div style="margin-top:16px"><b style="color:var(--pine);font-size:.9rem">📍 熱門景點 TOP</b><ul class="rank-list" id="topSpots"><li style="color:var(--mute)">還沒有人投票，快去下方景點按讚！</li></ul></div>
+<div style="margin-top:16px"><b style="color:var(--pine);font-size:.9rem">🍜 熱門美食 TOP</b><ul class="rank-list" id="topFoods"><li style="color:var(--mute)">還沒有人投票，快去下方美食按讚！</li></ul></div>
+<div style="margin-top:16px"><b style="color:var(--pine);font-size:.9rem">🎁 伴手禮想買排行</b><ul class="rank-list" id="topGifts"><li style="color:var(--mute)">去下方伴手禮區勾選想買的！</li></ul></div>
+</div>
+<div class="card">
+<h3>💡 自由提議（名單外想去的點／點子）</h3>
+<form class="pform" id="propForm">
+<div class="pform-row">
+<select id="pType"><option value="spot">📍 景點</option><option value="food">🍜 美食</option><option value="idea">💬 其他點子</option></select>
+<input id="pTitle" type="text" placeholder="輸入想去的店名、景點或想法..." required maxlength="60" />
+</div>
+<div class="pform-row">
+<input id="pNote" type="text" placeholder="補充說明、想排哪一天或 Google 地圖連結（選填）" maxlength="160" />
+<button type="submit" class="btn" style="padding:8px 16px;font-size:.88rem">送出提議</button>
+</div>
+</form>
+<div class="plist" id="propList"><div class="empty" style="padding:16px">目前還沒有新提議，當第一個出點子的人！</div></div>
+</div>
+</div>
+</div></section>
+
+<section id="spots" style="background:#fff"><div class="wrap">
+<div class="sec-h"><div class="no">03</div><h2>可選景點口袋名單</h2><p>涵蓋宜蘭海線、湖泊瀑布、雨天室內、老街文創、冬季落羽松與動物農場（已避開泡湯與蘭陽博物館館內），可按類型與鄉鎮篩選慢慢挑。</p></div>
+<div class="food-bar">
+<div class="chips" id="spotChips"></div>
+<div class="chips reg" id="spotRegChips"></div>
+</div>
+<div id="scnt" style="font-size:.86rem;color:var(--mute);margin-bottom:12px"></div>
+<div class="fgrid" id="sgrid"></div>
+</div></section>
+
+<section id="food" style="background:#fff"><div class="wrap">
+<div class="sec-h"><div class="no">04 · 核心</div><h2>純宜蘭在地美食與小吃資料庫</h2><p>全是在地老攤與巷弄名店，不放全國連鎖。可搜尋、可雙重篩選。</p></div>
+<div class="food-bar">
+<input id="q" type="search" placeholder="搜店名、蔥油餅、肉羹、臭豆腐..." autocomplete="off" />
+<div class="chips" id="typeChips"></div>
+<div class="chips reg" id="regChips"></div>
+</div>
+<div id="cnt"></div>
+<div class="fgrid" id="fgrid"></div>
+<p class="note">營業時間與公休日會變動（尤其週末、週一），出發前請點導航進 Google 地圖確認最新資訊。話題新店的地區與細節請出發前再次確認。</p>
+</div></section>
+
+<section id="night"><div class="wrap">
+<div class="sec-h"><div class="no">05</div><h2>夜市動線 × 深夜消夜地圖</h2><p>18:00 – 02:30</p></div>
+<div class="grid g2">
+<div class="card"><h3>🌙 週六・宜蘭東門夜市</h3>
+<ul class="plain"><li><b>18:30</b> 先搶串燒：首都炭烤、梁大胖碳烤</li><li>彭記蔥油餅（排隊）→ 龍鳳腿</li><li>週六限定：嘟好燒</li><li>逛完回采舍，路上帶消夜</li></ul>
+<a class="nav" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=宜蘭東門夜市">導航</a></div>
+<div class="card"><h3>🌙 週日・羅東夜市</h3>
+<ul class="plain"><li>阿灶伯／羊舖子當歸羊肉湯（雨天暖身）</li><li>小春糕渣卜肉、龘烤肉串</li><li>鄭記潤餅、皇佳三星蔥肉串</li><li>包心粉圓收尾，外帶回民宿慢慢吃</li></ul>
+<a class="nav" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=羅東夜市">導航</a></div>
+</div>
+<h3 style="margin:22px 0 8px;color:var(--pine)">深夜消夜清單（由近到遠，以采舍會館為中心，實際車程以導航為準）</h3>
+<div class="fgrid" id="nightList"></div>
+</div></section>
+
+<section id="stay" style="background:#fff"><div class="wrap">
+<div class="sec-h"><div class="no">06</div><h2>住宿基地：宜蘭采舍會館</h2></div>
+<div class="grid g2">
+<div class="card"><h3>基本資訊</h3><p>宜蘭縣五結鄉利成路二段 2 巷 13 號 3 樓</p>
+<a class="nav" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=宜蘭縣五結鄉利成路二段2巷13號">Google Maps 導航</a>
+<ul class="plain" style="margin-top:10px"><li>🪥 請自備牙刷、牙膏</li><li>🚿 儲水式熱水器：洗澡請輪流、間隔一段時間</li><li>🎲 雨天夜晚窩客廳玩桌遊配點心</li></ul></div>
+<div class="card"><h3>周邊 5 分鐘機能</h3><ul class="plain"><li>早餐：五結阿德早午餐（月見滷肉飯）、阿賢碳烤燒餅</li><li>消夜：五結碳休今呷、船歌炭烤鹹酥雞</li><li>冬山：小胖東山鴨頭、冬山小可愛</li><li>便利商店、超市請抵達後用地圖搜尋最近一家</li></ul></div>
+</div></div></section>
+
+<section id="gift"><div class="wrap">
+<div class="sec-h"><div class="no">07</div><h2>回程順路伴手禮</h2><p>12/21 返程前採買，冷藏品請帶保冷袋；想買什麼直接按「👍 想買」統計。</p></div>
+<div class="grid g2">
+<div class="card"><h3>🧺 常溫</h3><ul class="plain" id="giftRoom"></ul></div>
+<div class="card"><h3>🧊 冷藏／冷凍</h3><ul class="plain" id="giftCold"></ul></div>
+</div></div></section>
+
+<section id="prep" style="background:#fff"><div class="wrap">
+<div class="sec-h"><div class="no">08</div><h2>互動行前清單</h2><p>勾選會自動儲存在這支手機。</p></div>
+<div class="card chk"><div class="prog"><i id="bar"></i></div><div id="chkList"></div></div>
+</div></section>
+
+<footer>宜蘭三天兩夜旅遊行程 · 12/19–12/21 · 資訊出發前請再次確認</footer>
+<div id="toast"></div>
+<div class="modal-bg" id="shareModal" role="dialog" aria-modal="true" aria-labelledby="shareTitle">
+<div class="modal">
+<button class="close" id="shareClose" aria-label="關閉">×</button>
+<h3 id="shareTitle">分享這份旅遊行程</h3>
+<p class="sub">挑選最順手的方式傳給同行朋友：</p>
+<div class="m-item"><b>1. 貼到 LINE 群組（最快速）</b><p>複製精簡版三天行程文字，直接貼上就能看。</p><button class="m-btn" id="mCopyLine">一鍵複製 LINE 行程</button></div>
+<div class="m-item"><b>2. 產生手機可點開的公開網址（最推薦）</b><p>把這份 HTML 檔或資料夾直接拖曳上傳，10 秒免費生出網址，大家在 LINE 裡點了就能滑。</p><div class="m-row"><a class="m-btn" target="_blank" rel="noopener" href="https://app.netlify.com/drop">開啟 Netlify Drop</a><a class="m-btn alt" target="_blank" rel="noopener" href="https://tiiny.host/">開啟 Tiiny.host</a></div></div>
+<div class="m-item"><b>3. 存成 PDF 或直接傳檔案</b><p>可另存成 PDF，或用電腦版 LINE 直接把這份 HTML 檔傳到群組離線開啟。</p><button class="m-btn alt" id="mPrint">列印 / 另存 PDF</button></div>
+</div>
+</div>
+
+<script>
+const $=s=>document.querySelector(s);
+const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),1800)};
+const mp=q=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q);
+
+/* ===== 行程 ===== */
+const DAYS=[
+{banner:'Day 1｜12/19 六',tab:'Day 1 (六)',title:'晴暖・看海、酒廠、東門夜市',stops:[
+['10:00','竹南出發','國道三號北上，約 80–90 分。','竹南交流道'],
+['11:30','南港 LaLaport 接人','經貿二路，接完直接上國五。','南港 LaLaport'],
+['12:30','頭城午餐：福哥石窯雞 或 大灶雞','福哥建議先訂位；大灶雞只收現金、週二休。','福哥石窯雞 頭城'],
+['14:00','外澳／烏石港／濕地散步','不進蘭陽博物館，只順遊周邊。','烏石港 頭城'],
+['15:30','酒廠擇一（見下方決策）','員山，兩家擇一即可。','金車噶瑪蘭威士忌酒廠'],
+['17:30','入住宜蘭采舍會館','自備牙刷牙膏，熱水輪流洗。','宜蘭縣五結鄉利成路二段2巷13號'],
+['18:30','東門夜市','首都炭烤、梁大胖碳烤、彭記蔥油餅、嘟好燒。','宜蘭東門夜市'],
+['22:00','深夜消夜','回程帶炭烤或鹹酥雞回民宿。','五結碳休今呷']],
+dec:{h:'🥃 酒廠擇一',a:['金車噶瑪蘭威士忌酒廠','導覽與品飲，風格精緻，適合拍照。','金車噶瑪蘭威士忌酒廠'],b:['吉姆老爹精釀啤酒工場','氣氛輕鬆，可喝精釀配餐。','吉姆老爹精釀啤酒工場']},
+tip:'國五提示：週六北上宜蘭較不塞，建議 12:00 前通過雪隧以避開車潮；下午別安排太晚離開頭城。'},
+{banner:'Day 2｜12/20 日',tab:'Day 2 (日)',title:'濕冷・室內、海鮮、民宿耍廢',stops:[
+['08:30','早餐：阿德早午餐／阿賢碳烤燒餅','月見滷肉飯、碳烤燒餅，離民宿最近。','五結阿德早午餐'],
+['10:30','蘇澳廟口米粉羹＋花生湯油條','暖胃開場。','蘇澳廟口米粉羹'],
+['12:00','午餐：廖榮川米糕／阿芬鮮魚湯／富美活海鮮','南方澳海味擇一。','廖榮川米糕 蘇澳'],
+['14:00','下午依天氣決策','見下方決策卡。','南方澳觀景台'],
+['17:00','回民宿休息','換乾衣、洗澡輪流。','宜蘭縣五結鄉利成路二段2巷13號'],
+['18:30','羅東夜市','阿灶伯羊肉湯、小春糕渣卜肉、龘烤肉串、包心粉圓，外帶回民宿。','羅東夜市']],
+dec:{h:'☔ 下午：下雨 vs 放晴',a:['雨天：室內／民宿','點心＋桌遊，或逛羅東室內店家。','宜蘭縣五結鄉利成路二段2巷13號'],b:['放晴：戶外','南方澳觀景台、內埤海灘看海。','內埤海灘 蘇澳']},
+tip:'今日降雨機率高，雨具、保暖外套、防滑鞋務必帶。國五週日下午回北車潮，我們不在今天走。'},
+{banner:'Day 3｜12/21 一',tab:'Day 3 (一)',title:'陰涼・平日免排隊、返程',stops:[
+['08:00','早餐：就近或帶便當','冬山小可愛、美美子みみこ等。','冬山小可愛'],
+['09:00','選擇：清水地熱 或 三星落羽松','見下方決策卡。','清水地熱'],
+['11:30','三星卜肉／蔥餡餅午餐','味珍香卜肉店、何家蔥餡餅。','味珍香卜肉店'],
+['13:00','採買伴手禮','常溫與冷藏分開裝。','宜蘭餅 伴手禮'],
+['14:30','出發返程','週一車潮小，仍建議 15:00 前上國五。','國道五號 宜蘭交流道']],
+dec:{h:'🌿 早晨節奏',a:['早起：清水地熱煮食','用地熱蒸煮，平日人少。','清水地熱'],b:['睡飽：三星落羽松＋卜肉','直奔三星，午餐一起解決。','三星落羽松']},
+tip:'週一不少店家公休，請用導航確認。'}];
+
+function drawDays(){
+const pn=$('#dayPanels');
+pn.innerHTML='';
+DAYS.forEach(d=>{
+ const block=document.createElement('div');
+ block.className='day-block';
+ block.innerHTML='<div class="day-banner">'+d.banner+'</div><div class="day-subtitle">'+d.title+'</div><div class="tl">'+d.stops.map(s=>'<div class="stop"><div class="t">'+s[0]+'</div><b>'+s[1]+'</b><p>'+s[2]+'</p><a class="nav" target="_blank" rel="noopener" href="'+mp(s[3])+'">導航</a></div>').join('')+'</div>'+
+  '<div class="dec"><h4>'+d.dec.h+'（點按鈕表決）</h4><div class="grid g2">'+[d.dec.a,d.dec.b].map(x=>'<div class="card"><h3>'+x[0]+'</h3><p>'+x[1]+'</p>'+voteHtml('choice',x[0],mp(x[2]))+'</div>').join('')+'</div></div><div class="note">'+d.tip+'</div>';
+ pn.appendChild(block);
+});
+}
+
+/* ===== 可選景點口袋名單 ===== */
+const SPOT_CATS=['全部','☀️ 看海秘境','⛰️ 湖泊瀑布步道','☔ 雨天室內／工廠','🏯 老街文青散步','🦌 動物農場','🍁 冬季限定'];
+const SPOT_REGS=['全區域','頭城','礁溪','宜蘭市','員山','壯圍','羅東','五結','冬山','蘇澳','三星','大同'];
+const SPOTS=[
+// 看海秘境
+['外澳沙灘 ＆ 頭城濱海森林公園','頭城','☀️ 看海秘境','遠眺龜山島吹海風，濱海森林公園八角瞭望台很好拍，順吃阿宗芋冰。','全天開放（免門票）','✅ 12/19–21 皆開放','頭城濱海森林公園'],
+['大溪漁港','頭城','☀️ 看海秘境','下午漁船進港最熱鬧，現煮小卷、吻仔魚羹與海產小吃便宜又鮮。','全天開放（下午魚市最熱鬧）','✅ 12/19–21 皆開放','大溪漁港 頭城'],
+['北關海潮公園','頭城','☀️ 看海秘境','海蝕岩岸一線天奇景＋高處看海拍火車貼海經過，走一圈約 30 分鐘。','全天開放（免門票・收停車費）','✅ 12/19–21 皆開放','北關海潮公園'],
+['金車伯朗咖啡城堡','頭城','☀️ 看海秘境','外澳山頂城堡，視野開闊可直接俯瞰外澳沙灘與整座龜山島。','08:00–18:00（免門票）','✅ 12/19–21 皆營業','金車伯朗咖啡城堡'],
+['壯圍沙丘生態園區','壯圍','☀️ 看海秘境','清水模建築配開闊沙丘海景，人潮比頭城少很多，可順吃等日初。','09:00–17:00（免門票）','✅ 12/19–21 皆開放','壯圍沙丘生態園區'],
+['南方澳觀景台 ＆ 內埤海灘（情人灣）','蘇澳','☀️ 看海秘境','俯瞰南方澳漁港與弧形海灣；內埤屬陡降海域，觀浪看海不下水。','全天開放（免門票）','✅ 12/19–21 皆開放','南方澳觀景台'],
+['粉鳥林漁港・東澳灣','蘇澳','☀️ 看海秘境','湛藍海水配海岸奇岩秘境，週日若放晴開車順遊超美。','全天開放（免門票）','✅ 12/19–21 皆開放','粉鳥林漁港'],
+['豆腐岬風景區','蘇澳','☀️ 看海秘境','離南方澳只要 5 分鐘的海岸礁岩灣，看浪吹風很輕鬆。','全天開放（免門票）','✅ 12/19–21 皆開放','豆腐岬風景區'],
+// 湖泊瀑布步道
+['猴洞坑瀑布','礁溪','⛰️ 湖泊瀑布步道','入口走 10–15 分鐘就到瀑布頂俯瞰蘭陽平原，吃完甕仔雞消食剛剛好。','全天開放（免門票）','✅ 12/19–21 皆開放','猴洞坑瀑布'],
+['林美石磐步道','礁溪','⛰️ 湖泊瀑布步道','1.7 公里平緩環狀峽谷步道，溪水清澈有「宜蘭小太魯閣」之稱。','全天開放（免門票）','✅ 12/19–21 皆開放','林美石磐步道'],
+['五峰旗瀑布','礁溪','⛰️ 湖泊瀑布步道','步道平緩好走，15 分鐘就能近看三層壯觀瀑布，吸收芬多精。','全天開放（免門票・收停車費）','✅ 12/19–21 皆開放','五峰旗瀑布'],
+['龍潭湖風景區','礁溪','⛰️ 湖泊瀑布步道','宜蘭最大天然湖泊，三面環山好散步，湖畔有咖啡廳可發呆。','全天開放（免門票）','✅ 12/19–21 皆開放','礁溪 龍潭湖'],
+['大湖風景特定區（天鵝湖）','員山','⛰️ 湖泊瀑布步道','2026 年 9 月重新開放！湧泉湖水＋山景倒影，就在金車酒廠旁超順路。','全天開放（免門票免停車費）','✅ 12/19–21 皆開放','員山 大湖風景特定區'],
+['望龍埤','員山','⛰️ 湖泊瀑布步道','碧綠湖景＋紅橋環湖步道，平緩愜意，離員山酒廠車程很近。','全天開放（免門票）','✅ 12/19–21 皆開放','望龍埤'],
+['梅花湖風景區','冬山','⛰️ 湖泊瀑布步道','4 公里環湖步道，可租電動車輕鬆繞湖，湖畔一整排景觀咖啡店。','全天開放（免門票）','✅ 12/19–21 皆開放','冬山 梅花湖'],
+['新寮瀑布步道','冬山','⛰️ 湖泊瀑布步道','林蔭平緩好走的森林步道，終點可近距離感受大瀑布水氣。','08:00–17:00（免門票）','✅ 12/19–21 皆開放','新寮瀑布步道'],
+['太平山（見晴懷古步道／蹦蹦車）','大同','⛰️ 湖泊瀑布步道','雲海森林鐵道絕景；單程上山約 1.5 小時，適合想專程上山大半天時排入。','平日 06:00／假日 04:00 起開園','✅ 12/19–21 皆開放','太平山國家森林遊樂區'],
+// 雨天室內／工廠
+['計程車博物館 TAXI Museum','蘇澳','☔ 雨天室內／工廠','全球唯一計程車主題館，滿滿各國古董計程車與模型，門票含懷舊碰碰車體驗。','10:00–17:00','✅ 12/19–21 皆營業','蘇澳 計程車博物館'],
+['RobertY 廢墟暴龍館','蘇澳','☔ 雨天室內／工廠','蘇澳交流道下 1 分鐘。暗黑獵奇廢墟風、暴龍真跡化石＋VR 探險，調性很特別。','09:00–17:00（週二休）','✅ 12/19–21 皆營業','RobertY 廢墟暴龍館'],
+['宜蘭歪歪球','蘇澳','☔ 雨天室內／工廠','12 種不正經玩法的創意室內球類闖關（巨型彈珠台、變形籃球乒乓等），比輸贏超嗨。','09:00–17:00','✅ 12/19–21 皆營業','宜蘭歪歪球'],
+['大鯖魚夢工廠','蘇澳','☔ 雨天室內／工廠','免門票室內展館，吹冷氣認識南方澳鯖魚文化、順便吃現烤鯖魚與買伴手禮。','09:30–17:00（免門票）','✅ 12/19–21 皆營業','大鯖魚夢工廠'],
+['虎牌米粉那個年代觀光工廠','五結','☔ 雨天室內／工廠','離采舍會館超近！復古 70 年代台灣街景好拍，還有古早味炒米粉免費吃到飽。','09:00–16:30','✅ 12/19–21 皆營業','虎牌米粉那個年代觀光工廠'],
+['溪和水產觀光工廠','五結','☔ 雨天室內／工廠','漫畫風格水產工廠，可玩現燙小卷／海鮮壓片 DIY，門票可全額折抵消費。','09:00–16:30（週三休）','✅ 12/19–21 皆營業','溪和水產觀光工廠'],
+['木育森林（羅東林場館）','羅東','☔ 雨天室內／工廠','免門票室內木作樂園，就在羅東林場旁，有許多大人也能玩的木製益智與射擊小遊戲。','09:00–17:00（免門票）','✅ 12/19–21 皆營業','木育森林 羅東'],
+['宜蘭頭等倉 Heads Up','員山','☔ 雨天室內／工廠','全室內益智闖關館，十多種動手又動腦的趣味關卡，下雨天消磨時間很推。','09:00–17:00（週三休）','✅ 12/19–21 皆營業','宜蘭頭等倉 Heads Up'],
+['樂色山積木博物館','宜蘭市','☔ 雨天室內／工廠','上千件樂高積木展品與互動體驗區，全室內不怕雨淋。','09:00–17:00（週三休）','✅ 12/19–21 皆營業','宜蘭 樂色山'],
+['潭酵天地觀光工廠','礁溪','☔ 雨天室內／工廠','免門票巴薩米克醋工廠，館內有三層樓高透明旋轉溜滑梯與免費試喝。','08:30–17:30（免門票）','✅ 12/19–21 皆營業','潭酵天地觀光工廠'],
+['宜蘭忍者村 NINJA TOTOLO','礁溪','☔ 雨天室內／工廠','全台首座忍者主題館，手裏劍、吹箭、走壁等 10 大關卡可互相 PK。','09:00–17:00（週三休）','✅ 12/19–21 皆營業','宜蘭忍者村'],
+// 老街文青散步
+['頭城老街','頭城','🏯 老街文青散步','百年古厝街屋、3D 彩繪牆與老廟，就在阿宗芋冰附近順路散步。','全天開放（免門票）','✅ 12/19–21 皆開放','頭城老街'],
+['宜蘭設治紀念館 ＆ 宜蘭文學館','宜蘭市','🏯 老街文青散步','日式木造老宅與幽靜枯山水庭院（金城武廣告取景地），離宜蘭市區小吃很近。','09:00–17:00（週一休）','⚠️ 週一公休：12/21 休','宜蘭設治紀念館'],
+['宜蘭酒廠 ＆ 幾米廣場','宜蘭市','🏯 老街文青散步','百年老酒廠免門票逛紅麴館吃紅麴香腸；火車站前幾米廣場順路拍照。','酒廠 08:00–17:00（免門票）','✅ 12/19–21 皆開放','宜蘭酒廠'],
+['中興文創園區','五結','🏯 老街文青散步','舊紙廠改建工業風紅磚廢墟與倉庫群，好拍又有遮蔽空間逛展覽、喝咖啡。','10:00–18:00（週三休館・戶外全天）','✅ 12/19–21 皆開放','中興文化創意園區'],
+['國立傳統藝術中心','五結','🏯 老街文青散步','紅磚老街全程有騎樓遮雨，離采舍會館只要幾分鐘，散步買工藝看表演都順。','09:00–18:00','✅ 12/19–21 皆營業','宜蘭傳藝園區'],
+['羅東林業文化園區（羅東林場）','羅東','🏯 老街文青散步','貯木池、舊蒸汽火車與日式木造宿舍，平緩好走，吃完對面林場肉羹直接散步消化。','08:00–17:00（免門票）','✅ 12/19–21 皆開放','羅東林業文化園區'],
+['天送埤火車站','三星','🏯 老街文青散步','淡藍色日式木造舊五分車站，就在味珍香卜肉附近 3 分鐘車程。','09:30–17:30（園區免門票）','✅ 12/19–21 皆開放','天送埤火車站'],
+['蘇東隧道','蘇澳','🏯 老街文青散步','3D 海洋光影彩繪自行車隧道，離南方澳很近，下雨也能進去遮雨拍照。','全天開放（09:00–21:00 點燈・免門票）','✅ 12/19–21 皆開放','蘇東隧道'],
+// 動物農場
+['斑比山丘','冬山','🦌 動物農場','環境最精緻的梅花鹿與水豚互動園區，還有美美子咖啡進駐。','平日 10:00–17:00／假日 09:00–17:00','✅ 12/19–21 皆營業','斑比山丘'],
+['張美阿嬤農場','三星','🦌 動物農場','人氣水豚、笑笑羊、袋鼠近距離餵食，離安農溪落羽松很近。','09:00–17:30','✅ 12/19–21 皆營業','張美阿嬤農場'],
+['蘭陽動植物王國','壯圍','🦌 動物農場','2024 年開幕戶外動物樂園，鵜鶘餵食秀、樹懶、食蟻獸、袋鼠一次看。','平日 10:00–17:00／假日 09:30–17:00','✅ 12/19–21 皆營業','蘭陽動植物王國'],
+['遛遛三星 Wander Space','三星','🦌 動物農場','2025 年底新開，全台少見可互動的白狐狸與水豚，有室內溫室下雨也能玩。','10:00–17:00（週二、三休）','✅ 12/19–21 皆營業','遛遛三星 Wander Space'],
+// 冬季限定
+['清水地熱公園','三星','🍁 冬季限定','週一平日免排隊！租竹簍煮蛋、玉米、筊白筍，也可自帶海鮮去煮超有參與感。','09:00–17:00（免門票・收停車費）','✅ 12/19–21 皆開放','清水地熱公園'],
+['安農溪落羽松秘境','三星','🍁 冬季限定','12 月下旬剛好是落羽松轉紅最美季節，沿溪岸散步很放鬆，順路吃味珍香卜肉。','全天開放（免門票）','✅ 12/19–21 皆開放','安農溪落羽松秘境'],
+['三層坪農塘（落羽松水梯田）','員山','🍁 冬季限定','階梯式落羽松水塘秘境，冬季限定開放；免費但採官網線上預約制（每日限 500 人）。','08:00–17:00（週三休・須預約）','⚠️ 須先上官網預約入園時段','三層坪水土保持農塘教育園區']
+];
+let drawSpots=()=>{};
+(function(){
+ let curC='全部',curR='全區域';
+ const cbox=$('#spotChips'),rbox=$('#spotRegChips'),grid=$('#sgrid'),cnt=$('#scnt');
+ drawSpots=function(){
+  const L=SPOTS.filter(s=>(curC==='全部'||s[2]===curC)&&(curR==='全區域'||s[1]===curR));
+  cnt.textContent='顯示 '+L.length+' / '+SPOTS.length+' 個景點';
+  grid.innerHTML=L.length?L.map(s=>'<div class="fc"><div class="rg">'+s[1]+'</div><h3>'+s[0]+'</h3><div class="tg"><span>'+s[2]+'</span></div><div class="must">'+s[3]+'</div><div class="hr">🕒 '+s[4]+'</div><div class="warn'+(s[5][0]==='✅'?' ok':'')+'">'+s[5]+'</div>'+voteHtml('spot',s[0],mp(s[6]))+'</div>').join(''):'<div class="empty">這個鄉鎮暫無此類型景點，換個篩選試試</div>';
+ };
+ SPOT_CATS.forEach((v,i)=>{const b=document.createElement('button');b.className='chip'+(i?'':' on');b.textContent=v;b.onclick=()=>{curC=v;[...cbox.children].forEach(c=>c.classList.toggle('on',c===b));drawSpots()};cbox.appendChild(b)});
+ SPOT_REGS.forEach((v,i)=>{const b=document.createElement('button');b.className='chip'+(i?'':' on');b.textContent=v;b.onclick=()=>{curR=v;[...rbox.children].forEach(c=>c.classList.toggle('on',c===b));drawSpots()};rbox.appendChild(b)});
+})();
+
+/* ===== 美食資料庫 ===== */
+const T={s:'在地小吃',n:'夜市必吃',l:'深夜消夜',m:'甕仔雞／正餐',h:'南方澳海產',d:'在地甜點飲品',t:'話題新店',o:'老招牌'};
+const TYPES=['全部',...Object.values(T)];
+const REGS=['全區域','宜蘭市','羅東','五結・冬山','頭城・礁溪','蘇澳','三星','壯圍'];
+// [店名, 地區, 類型碼, 必點, 營業備註, 公休警示, 夜消距離序]
+const F=[
+['阿娘給的蒜味肉羹','宜蘭市','s','蒜味肉羹','09:00–17:30（週日、週一休；賣完提早打烊）','⚠️ 週日、週一公休：12/20、12/21 都休'],
+['北門綠豆沙牛乳','宜蘭市','d','綠豆沙牛乳','下午～晚上',''],
+['正好鮮肉小籠包','宜蘭市','s','鮮肉小籠包','10:00–15:00（週一休；總店僅外帶，假日常提早賣完）','⚠️ 週一公休：12/21 休'],
+['阿茂米粉羹','宜蘭市','s','米粉羹','09:00–21:00（週二休）','✅ 12/19–21 皆營業'],
+['彭記蔥油餅（東門夜市）','宜蘭市','ns','蔥油餅','夜市時段（約 17:00 後）','週六需排隊'],
+['龍鳳腿（東門夜市）','宜蘭市','n','龍鳳腿','夜市時段','週六人多'],
+['嘟好燒（東門夜市）','宜蘭市','nd','嘟好燒（週六限定）','夜市時段','限週六'],
+['梁大胖碳烤（東門夜市）','宜蘭市','nl','炭烤串燒、甜不辣、糯米腸','夜市時段','週六需取號'],
+['首都炭烤（東門夜市）','宜蘭市','nl','炭烤串燒、蔥肉捲','夜市時段','週六需取號'],
+['羅東帝爺廟口喥咕麵','羅東','so','喥咕麵','09:30–18:30（Google 顯示週日休；部分食記寫週二休）','⚠️ 週日可能公休（12/20），建議先看粉專'],
+['上品佑食堂','羅東','s','炸蛋魯肉飯','11:00–19:30（週四休）','✅ 12/19–21 皆營業'],
+['肉羹慶','羅東','so','肉羹粿條','06:30–13:00（週日休；賣完即收）','⚠️ 週日公休：12/20 休'],
+['市場口大頭肉羹','羅東','s','肉羹、五香肉捲','06:00–17:00（週三休）','✅ 12/19–21 皆營業'],
+['林場肉羹','羅東','so','肉羹','07:00–17:30（週三休）','✅ 12/19–21 皆營業'],
+['香廚米粉羹','羅東','s','米粉羹','08:00–19:00（週二休）','✅ 12/19–21 皆營業'],
+['財記臭豆腐','羅東','s','起酥堡臭豆腐','14:00–22:00（週二休；起酥堡僅 14:00–16:30 限量）','✅ 12/19–21 皆營業'],
+['羅東北門蒜味肉羹','羅東','so','蒜味肉羹','08:30–17:30（每月第 2、4 個週日休；12/20 是第 3 個週日，有開）','✅ 12/19–21 皆營業'],
+['義豐蔥油餅','羅東','s','蔥油餅','約 13:30–21:00（不定休，餅賣完即收）',''],
+['阿灶伯／羊舖子當歸羊肉湯（羅東夜市）','羅東','nl','當歸羊肉湯','夜市時段','週日雨天暖身首選'],
+['小春糕渣卜肉（羅東夜市）','羅東','n','糕渣、卜肉','夜市時段',''],
+['龘烤肉串（羅東夜市）','羅東','nl','炭烤肉串','夜市時段',''],
+['鄭記潤餅（羅東夜市）','羅東','n','潤餅','夜市時段',''],
+['皇佳三星蔥肉串（羅東夜市）','羅東','n','三星蔥肉串','夜市時段',''],
+['包心粉圓（羅東夜市）','羅東','nd','包心粉圓','夜市時段',''],
+['路邊烤肉 WildBBQ','羅東','tl','炭烤肉串（羅東起家）','17:00–24:00（無公休）','✅ 12/19–21 皆營業'],
+['五結阿德早午餐','五結・冬山','s','月見滷肉飯','06:00–14:00（週日休；只收現金）','⚠️ 週日公休：12/20 休'],
+['阿賢碳烤燒餅','五結・冬山','s','碳烤燒餅','09:00–16:30（週二休、每月第 2、4 個週三加休；15:00 後關烤爐）','✅ 12/19–21 皆營業'],
+['小胖東山鴨頭','五結・冬山','sl','鴨頭、滷味','餐車：週二～週六下午起賣完為止（週六約 15:00、其餘約 16:00；週日、週一休）','⚠️ 週日、週一公休：12/20、12/21 休；12/19 約 15:00 開賣'],
+['冬山小可愛','五結・冬山','sd','米粉羹、黑糖粉圓、臭豆腐','08:00–17:00（週二休；現名「冬山大可愛」）','✅ 12/19–21 皆營業'],
+['刀山臭豆腐','五結・冬山','s','臭豆腐','11:00–18:00（最後點餐 17:30；週三休）','✅ 12/19–21 皆營業'],
+['冬山春捲蝦餅','五結・冬山','s','春捲、蝦餅','13:30–18:00（週一休）','⚠️ 週一公休：12/21 休'],
+['美美子みみこ','羅東','s','在地輕食點心','10:10–17:10（無公休；不訂位，假日需排隊；羅東文化工場）','✅ 12/19–21 皆營業'],
+['船歌炭烤鹹酥雞','五結・冬山','l','炭烤、鹹酥雞','19:00–23:30（週二休）','✅ 12/19–21 皆營業'],
+['五結碳休今呷','五結・冬山','l','炭烤、串燒','17:30–01:00（公休每月於粉專公告）',''],
+['陶意蘋串燒小酒館','五結・冬山','l','串燒配小酒','17:30–01:00（週一休；最後出餐 24:00；只收現金）','⚠️ 週一公休：12/21 休'],
+['劉家古早味（24H）','羅東','l','古早味小吃','24 小時營業（全年無休）','✅ 12/19–21 皆營業'],
+['頭城阿嬤蔥油餅','頭城・礁溪','s','蔥油餅','週一～五 09:00–18:00、週六日 08:00–18:00（無固定公休；賣完提早收）','✅ 12/19–21 皆營業'],
+['阿宗芋冰城','頭城・礁溪','d','芋冰','下午','天冷也可試一球'],
+['柯氏蔥油餅','頭城・礁溪','s','蔥油餅','09:00–18:00（週三休；礁溪）','✅ 12/19–21 皆營業'],
+['吳記花生捲冰淇淋','頭城・礁溪','d','花生捲冰淇淋','10:30–18:00（週二休；春捲皮賣完即收；礁溪）','✅ 12/19–21 皆營業'],
+['玉仁八寶冬粉','頭城・礁溪','so','八寶冬粉','1 號店 10:30–20:30（週五六到 21:00）／2 號店 06:00–21:00（全年無休；礁溪）','✅ 12/19–21 皆營業'],
+['福哥石窯雞','頭城・礁溪','m','石窯雞、雞汁悶筍','11:00–21:00（另收服務費）','建議事先訂位'],
+['大灶雞','頭城・礁溪','m','龍眼木窯烤土雞、雞油飯','午晚餐（只收現金）','週二休'],
+['蘇澳廟口米粉羹','蘇澳','so','米粉羹、花生湯油條','07:30–15:30（週三休；部分來源另寫週一休）','⚠️ 週一可能公休（12/21），建議先確認'],
+['廖榮川米糕','蘇澳','ho','米糕、苦瓜排骨湯','11:00–19:30（週一、週二休；只收現金）','⚠️ 週一公休：12/21 休'],
+['阿通伯魚丸','蘇澳','ho','魚丸湯','09:30–17:00（週六、日約到 17:30；週三休）','✅ 12/19–21 皆營業'],
+['秀慈飛虎魚丸','蘇澳','h','飛虎魚丸','10:00–18:00（週四休）','✅ 12/19–21 皆營業'],
+['富美活海鮮','蘇澳','hm','活海鮮合菜','午晚餐','建議訂位'],
+['阿芬鮮魚湯','蘇澳','h','鮮魚湯','10:00–19:00（Google 現列無公休；舊資料曾寫週四休）','✅ 12/19–21 皆營業'],
+['味珍香卜肉店','三星','so','卜肉','10:00–17:30（週二休）','✅ 12/19–21 皆營業'],
+['何家蔥餡餅','三星','s','蔥餡餅','週一～五 11:00–17:00、週六日 10:00–17:00（無公休）','✅ 12/19–21 皆營業'],
+['天送埤阿婆蔥油餅','三星','s','蔥油餅','08:00–18:00（週二休）','✅ 12/19–21 皆營業'],
+['一心拉麵','羅東','t','拉麵','平日 11:30–14:00、17:30–21:00；假日 11:30–21:00（週三休；每日限量 200 碗）','✅ 12/19–21 皆營業'],
+['Reverse Coffee','羅東','td','咖啡','平日 13:00–17:30、週末 12:00–17:30（週二休；最後點單 17:00）','⚠️ 週二固定休，週一偶有加休，建議先看 IG'],
+['袋鼠咖啡','羅東','td','咖啡','10:00–18:00（週四休；內用不限時）','✅ 12/19–21 皆營業'],
+['心地日常','羅東','td','咖啡點心','14:00–21:00（週二休；現為「心地冰室」，不訂位）','✅ 12/19–21 皆營業'],
+['等日初','壯圍','td','早午餐、甜點','10:30–18:00（無公休；10:30 抽號、11:00 叫號；客滿限時 90 分）','✅ 12/19–21 皆營業'],
+['笑ㄟCafe','蘇澳','td','咖啡點心','11:00–19:00（公休說法不一：週二或週三；12/19–21 皆不受影響）','✅ 12/19–21 皆營業']
+].map(a=>({name:a[0],reg:a[1],ty:[...a[2]].map(c=>T[c]),must:a[3],hr:a[4],warn:a[5]}));
+// T 對應: s小吃 n夜市 l消夜 m正餐 h海產 d甜飲 t新店 o老招牌 (已展開)
+const state={q:'',t:'全部',r:'全區域'};
+function card(f){
+ const url=mp(f.name.replace(/（.*?）/g,'')+' 宜蘭');
+ return '<div class="fc"><div class="rg">'+f.reg+'</div><h3>'+f.name+'</h3><div class="tg">'+f.ty.map(x=>'<span>'+x+'</span>').join('')+'</div><div class="must">🍴 必點：'+f.must+'</div><div class="hr">🕒 '+f.hr+'</div>'+(f.warn?'<div class="warn'+(f.warn[0]==='✅'?' ok':'')+'">'+(/^[✅⚠]/.test(f.warn)?'':'⚠ ')+f.warn+'</div>':'')+voteHtml('food',f.name,url)+'</div>';
+}
+function render(){
+ const q=state.q.trim().toLowerCase();
+ const L=F.filter(f=>(state.t==='全部'||f.ty.includes(state.t))&&(state.r==='全區域'||f.reg===state.r)&&(!q||(f.name+f.must+f.reg+f.ty.join('')).toLowerCase().includes(q)));
+ $('#cnt').textContent='顯示 '+L.length+' / '+F.length+' 家';
+ $('#fgrid').innerHTML=L.length?L.map(card).join(''):'<div class="empty">找不到符合的店家，換個關鍵字試試</div>';
+}
+function chips(id,arr,key){
+ const box=$(id);
+ arr.forEach((v,i)=>{const b=document.createElement('button');b.className='chip'+(i?'':' on');b.textContent=v;b.onclick=()=>{state[key]=v;[...box.children].forEach(c=>c.classList.toggle('on',c===b));render()};box.appendChild(b)});
+}
+chips('#typeChips',TYPES,'t');chips('#regChips',REGS,'r');
+$('#q').addEventListener('input',e=>{state.q=e.target.value;render()});
+const nightOrder=['劉家古早味（24H）','五結碳休今呷','船歌炭烤鹹酥雞','陶意蘋串燒小酒館','小胖東山鴨頭','路邊烤肉 WildBBQ','梁大胖碳烤（東門夜市）','首都炭烤（東門夜市）'];
+function renderNight(){
+ $('#nightList').innerHTML=nightOrder.map(n=>F.find(f=>f.name===n)).filter(Boolean).map((f,i)=>card(f).replace('<div class="rg">','<div class="rg">#'+(i+1)+' · ')).join('');
+}
+
+/* ===== Supabase 雲端即時投票 ＆ 自由提議 ===== */
+const SUPABASE_URL='https://gqencqbjrrrmsxseaxyg.supabase.co';
+const SUPABASE_KEY='sb_publishable_V3YEeavWF068zDh6hl852A_1HYW9Cz7';
+const sb=(window.supabase&&window.supabase.createClient)?window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY):null;
+const VOTER_KEY='yilan2026_voter_name';
+let voter=localStorage.getItem(VOTER_KEY)||'';
+let votes=[]; // [{id, item_type, item_name, voter_name}]
+let proposals=[]; // [{id, item_type, title, note, author_name, created_at}]
+
+function esc(s){return String(s||'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]))}
+function updateVoterUI(){
+ $('#voterBadge').textContent=voter||'未設定（點擊投票時會詢問）';
+}
+function ensureVoter(){
+ if(voter)return voter;
+ const name=(prompt('請輸入你的暱稱（之後會自動記住，大家才看得到是誰投的）：')||'').trim().slice(0,20);
+ if(!name)return '';
+ voter=name;
+ try{localStorage.setItem(VOTER_KEY,voter)}catch(e){}
+ updateVoterUI();
+ toast('歡迎 '+voter+'！現在可以開始投票囉');
+ return voter;
+}
+$('#setVoterBtn').onclick=()=>{
+ const name=(prompt('輸入或切換你的投票暱稱：',voter)||'').trim().slice(0,20);
+ if(!name)return;
+ voter=name;
+ try{localStorage.setItem(VOTER_KEY,voter)}catch(e){}
+ updateVoterUI();
+ refreshAllVotesUI();
+ toast('已切換投票身分為：'+voter);
+};
+
+function getVoters(type,name){
+ return votes.filter(v=>v.item_type===type&&v.item_name===name).map(v=>v.voter_name);
+}
+function voteHtml(type,name,navUrl){
+ const list=getVoters(type,name);
+ const mine=voter&&list.includes(voter);
+ const labelMap={spot:['👍 想去','❤️ 已想去'],food:['👍 想吃','❤️ 已想吃'],choice:['👍 投這個','❤️ 已投'],gift:['👍 想買','❤️ 已想買']};
+ const pair=labelMap[type]||['👍 +1','❤️ 已+1'];
+ const label=mine?pair[1]:pair[0];
+ const btn='<button type="button" class="vbtn'+(mine?' voted':'')+'" data-vtype="'+esc(type)+'" data-vname="'+esc(name)+'">'+label+(list.length?' ('+list.length+')':'')+'</button>';
+ const who=list.length?'<div class="voters">🙋 '+list.map(esc).join('、')+'</div>':'';
+ return '<div class="fc-act"><a class="nav" target="_blank" rel="noopener" href="'+navUrl+'">Google Maps 導航</a>'+btn+'</div>'+who;
+}
+
+const GIFT_ROOM=['宜蘭餅、牛舌餅、蔥軋餅','鴨賞、鴨肉乾','金棗糖、茶包、蜜餞','花生糖、麻糬類'];
+const GIFT_COLD=['三星蔥相關加工品、蔥油餅（冷凍）','南方澳魚丸、魚漿製品','卜肉、滷味真空包','阿宗芋冰、羊羹等需保冷商品'];
+function renderGifts(){
+ const row=g=>{
+  const list=getVoters('gift',g);
+  const mine=voter&&list.includes(voter);
+  return '<li style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><div>'+esc(g)+(list.length?'<div class="voters">🙋 '+list.map(esc).join('、')+'</div>':'')+'</div><button type="button" class="vbtn'+(mine?' voted':'')+'" data-vtype="gift" data-vname="'+esc(g)+'">'+(mine?'❤️ 已想買':'👍 想買')+(list.length?' ('+list.length+')':'')+'</button></li>';
+ };
+ $('#giftRoom').innerHTML=GIFT_ROOM.map(row).join('');
+ $('#giftCold').innerHTML=GIFT_COLD.map(row).join('');
+}
+
+function renderRankings(){
+ function drawRank(type,elId,emptyMsg){
+  const map={};
+  votes.filter(v=>v.item_type===type).forEach(v=>{(map[v.item_name]=map[v.item_name]||[]).push(v.voter_name)});
+  const sorted=Object.entries(map).sort((a,b)=>b[1].length-a[1].length).slice(0,10);
+  const el=$(elId);
+  if(!sorted.length){el.innerHTML='<li style="color:var(--mute)">'+emptyMsg+'</li>';return}
+  el.innerHTML=sorted.map(([name,who],i)=>'<li><div><span class="rank-no'+(i<3?' top':'')+'">'+(i+1)+'</span><b>'+esc(name)+'</b><div class="voters" style="margin-left:28px">🙋 '+who.map(esc).join('、')+'</div></div><span class="rank-cnt">'+who.length+' 票</span></li>').join('');
+ }
+ drawRank('choice','#topChoices','去上方三天總覽的決策卡投票！');
+ drawRank('spot','#topSpots','還沒有人投票，快去下方景點按讚！');
+ drawRank('food','#topFoods','還沒有人投票，快去下方美食按讚！');
+ drawRank('gift','#topGifts','去下方伴手禮區勾選想買的！');
+}
+
+function renderProposals(){
+ const el=$('#propList');
+ if(!proposals.length){el.innerHTML='<div class="empty" style="padding:16px">目前還沒有新提議，當第一個出點子的人！</div>';return}
+ const tagMap={spot:'📍 景點',food:'🍜 美食',idea:'💬 點子'};
+ el.innerHTML=proposals.map(p=>{
+  const key='#'+p.id+' '+p.title;
+  const list=getVoters('proposal',key);
+  const mine=voter&&list.includes(voter);
+  const canDel=voter&&p.author_name===voter;
+  const noteHtml=p.note?(/^https?:\/\//.test(p.note.trim())?'<div class="pitem-meta"><a target="_blank" rel="noopener" href="'+esc(p.note.trim())+'" style="text-decoration:underline">🔗 開啟參考連結</a></div>':'<div class="pitem-meta">'+esc(p.note)+'</div>'):'';
+  return '<div class="pitem"><div><b>'+esc((tagMap[p.item_type]||'💡')+' '+p.title)+'</b>'+noteHtml+'<div class="pitem-meta">提議人：'+esc(p.author_name)+(list.length?' · 🙋 '+list.map(esc).join('、'):'')+'</div></div><div style="display:flex;align-items:center;gap:6px"><button type="button" class="vbtn'+(mine?' voted':'')+'" data-vtype="proposal" data-vname="'+esc(key)+'">'+(mine?'❤️ 已+1':'👍 +1')+(list.length?' ('+list.length+')':'')+'</button>'+(canDel?'<button type="button" class="pdel" data-pdel="'+p.id+'">刪除</button>':'')+'</div></div>';
+ }).join('');
+}
+
+function refreshAllVotesUI(){
+ drawDays();
+ drawSpots();
+ render();
+ renderNight();
+ renderGifts();
+ renderRankings();
+ renderProposals();
+}
+
+async function toggleVote(type,name){
+ const who=ensureVoter();
+ if(!who)return;
+ if(!sb){toast('目前為離線模式，無法同步雲端');return}
+ const exists=votes.find(v=>v.item_type===type&&v.item_name===name&&v.voter_name===who);
+ if(exists){
+  votes=votes.filter(v=>!(v.item_type===type&&v.item_name===name&&v.voter_name===who));
+  refreshAllVotesUI();
+  const {error}=await sb.from('trip_votes').delete().eq('item_type',type).eq('item_name',name).eq('voter_name',who);
+  if(error){toast('取消失敗：'+error.message);loadCloud()}else{toast('已取消投票')}
+ }else{
+  votes.push({item_type:type,item_name:name,voter_name:who});
+  refreshAllVotesUI();
+  const {error}=await sb.from('trip_votes').insert({item_type:type,item_name:name,voter_name:who});
+  if(error){toast('投票失敗：'+error.message);loadCloud()}else{toast('已投給：'+name.replace(/^#\d+\s/,''))}
+ }
+}
+
+document.addEventListener('click',async e=>{
+ const vb=e.target.closest('.vbtn');
+ if(vb){toggleVote(vb.dataset.vtype,vb.dataset.vname);return}
+ const db=e.target.closest('.pdel');
+ if(db&&sb){
+  if(!confirm('確定刪除這則提議？'))return;
+  const id=Number(db.dataset.pdel);
+  proposals=proposals.filter(p=>p.id!==id);
+  renderProposals();
+  const {error}=await sb.from('trip_proposals').delete().eq('id',id);
+  if(error){toast('刪除失敗');loadCloud()}else{toast('已刪除提議')}
+ }
+});
+
+$('#propForm').addEventListener('submit',async e=>{
+ e.preventDefault();
+ const who=ensureVoter();
+ if(!who)return;
+ if(!sb){toast('目前為離線模式');return}
+ const title=$('#pTitle').value.trim();
+ const note=$('#pNote').value.trim();
+ const item_type=$('#pType').value;
+ if(!title)return;
+ const {error}=await sb.from('trip_proposals').insert({item_type,title,note,author_name:who});
+ if(error){toast('送出失敗：'+error.message);return}
+ $('#pTitle').value='';$('#pNote').value='';
+ toast('已送出提議！');
+ loadCloud();
+});
+
+$('#copyTopBtn').onclick=async()=>{
+ const fmt=(type,title)=>{
+  const map={};
+  votes.filter(v=>v.item_type===type).forEach(v=>{(map[v.item_name]=map[v.item_name]||[]).push(v.voter_name)});
+  const list=Object.entries(map).sort((a,b)=>b[1].length-a[1].length);
+  return title+'\n'+(list.length?list.map(([n,w],i)=>(i+1)+'. '+n+'（'+w.length+'票：'+w.join('、')+'）').join('\n'):'（尚無投票）');
+ };
+ const txt='🔥 宜蘭行投票結果統計\n\n'+fmt('choice','⚖️ 行程二選一表決')+'\n\n'+fmt('spot','📍 景點人氣排行')+'\n\n'+fmt('food','🍜 美食人氣排行')+'\n\n'+fmt('gift','🎁 伴手禮想買');
+ try{await navigator.clipboard.writeText(txt);toast('已複製高票清單！')}
+ catch(e){const t=document.createElement('textarea');t.value=txt;document.body.appendChild(t);t.select();document.execCommand('copy');t.remove();toast('已複製高票清單！')}
+};
+
+async function loadCloud(){
+ if(!sb){$('#syncStatus').textContent='⚪ 離線瀏覽模式';refreshAllVotesUI();return}
+ try{
+  const [vRes,pRes]=await Promise.all([
+   sb.from('trip_votes').select('*'),
+   sb.from('trip_proposals').select('*').order('created_at',{ascending:false})
+  ]);
+  if(vRes.error||pRes.error)throw (vRes.error||pRes.error);
+  votes=vRes.data||[];
+  proposals=pRes.data||[];
+  $('#syncStatus').textContent='🟢 雲端即時同步中';
+  refreshAllVotesUI();
+ }catch(err){
+  $('#syncStatus').textContent='🟠 雲端連線異常';
+  refreshAllVotesUI();
+ }
+}
+
+updateVoterUI();
+refreshAllVotesUI();
+loadCloud();
+if(sb){
+ sb.channel('yilan-live')
+  .on('postgres_changes',{event:'*',schema:'public',table:'trip_votes'},()=>loadCloud())
+  .on('postgres_changes',{event:'*',schema:'public',table:'trip_proposals'},()=>loadCloud())
+  .subscribe();
+}
+
+/* ===== 行前清單 ===== */
+const PREP=['身分證／駕照','現金（大灶雞等只收現金）','雨具、防滑鞋','保暖外套（12/20、12/21 濕冷）','牙刷、牙膏（民宿不提供）','保冷袋（冷藏伴手禮）','手機行動電源、車充','福哥石窯雞訂位','酒廠擇一並預約（如需）','確認各店公休日','桌遊：《誰是牛頭王 30 週年版》《拉密 6 人版》'];
+const KEY='yilan2026_prep_';
+(function(){
+ const box=$('#chkList');
+ PREP.forEach((t,i)=>{
+  const l=document.createElement('label');
+  l.innerHTML='<input type="checkbox"><span>'+t+'</span>';
+  const c=l.firstChild;c.checked=localStorage.getItem(KEY+i)==='1';
+  c.onchange=()=>{try{localStorage.setItem(KEY+i,c.checked?'1':'0')}catch(e){}upd()};
+  box.appendChild(l);
+ });
+ function upd(){const all=box.querySelectorAll('input');const n=[...all].filter(x=>x.checked).length;$('#bar').style.width=(n/all.length*100)+'%'}
+ upd();
+})();
+
+/* ===== 按鈕 ===== */
+function lineText(){
+ let s='🌊 宜蘭三天兩夜 12/19–12/21\n路線：竹南→南港 LaLaport→宜蘭\n住宿：宜蘭采舍會館\n';
+ DAYS.slice(0,3).forEach(d=>{s+='\n【'+d.tab+'】'+d.title+'\n'+d.stops.map(x=>x[0]+' '+x[1]).join('\n')+'\n'});
+ return s;
+}
+async function doCopyLine(){
+ try{await navigator.clipboard.writeText(lineText());toast('已複製，貼到 LINE 即可')}
+ catch(e){const t=document.createElement('textarea');t.value=lineText();document.body.appendChild(t);t.select();document.execCommand('copy');t.remove();toast('已複製')}
+}
+$('#copyLine').onclick=doCopyLine;
+const sModal=$('#shareModal');
+const closeShare=()=>sModal.classList.remove('open');
+$('#shareBtn').onclick=()=>sModal.classList.add('open');
+$('#shareClose').onclick=closeShare;
+sModal.onclick=e=>{if(e.target===sModal)closeShare()};
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeShare()});
+$('#mCopyLine').onclick=()=>{doCopyLine();closeShare()};
+$('#mPrint').onclick=()=>{closeShare();setTimeout(()=>window.print(),150)};
+// nav highlight
+const links=[...document.querySelectorAll('#topnav a')];
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle('on',a.hash==='#'+e.target.id))}),{rootMargin:'-40% 0px -55% 0px'});
+document.querySelectorAll('section').forEach(s=>io.observe(s));
+</script>
+</body>
+</html>
