@@ -174,7 +174,7 @@ footer{background:var(--pine);color:#cfdde4;text-align:center;padding:26px 16px;
 </div></section>
 
 <section id="plan" style="background:#fff"><div class="wrap">
-<div class="sec-h"><div class="no">02</div><h2>三天總覽</h2><p>Day 1–3 一次看完，每個停靠點都附 Google Maps 導航。不泡溫泉、不進蘭陽博物館（僅順遊周邊濕地、烏石港、外澳）。</p></div>
+<div class="sec-h"><div class="no">02</div><h2>三天總覽</h2><p>Day 1–3 一次看完，每個停靠點都附 Google Maps 導航。不泡溫泉、不進蘭陽博物館。</p></div>
 <div class="days-grid" id="dayPanels"></div>
 </div></section>
 
@@ -186,7 +186,7 @@ footer{background:var(--pine);color:#cfdde4;text-align:center;padding:26px 16px;
 <h3>🏆 即時人氣排行</h3>
 <button class="vbar-btn" id="copyTopBtn">📋 複製高票清單</button>
 </div>
-<div style="margin-top:12px"><b style="color:var(--pine);font-size:.9rem">⚖️ 行程表決（午餐、酒廠等）</b><ul class="rank-list" id="topChoices"><li style="color:var(--mute)">去上方三天總覽的決策卡投票！</li></ul></div>
+<div style="margin-top:12px"><b style="color:var(--pine);font-size:.9rem">⚖️ 行程表決</b><ul class="rank-list" id="topChoices"><li style="color:var(--mute)">去上方三天總覽的決策卡投票！</li></ul></div>
 <div style="margin-top:16px"><b style="color:var(--pine);font-size:.9rem">📍 熱門景點 TOP</b><ul class="rank-list" id="topSpots"><li style="color:var(--mute)">還沒有人投票，快去下方景點按讚！</li></ul></div>
 <div style="margin-top:16px"><b style="color:var(--pine);font-size:.9rem">🍜 熱門美食 TOP</b><ul class="rank-list" id="topFoods"><li style="color:var(--mute)">還沒有人投票，快去下方美食按讚！</li></ul></div>
 <div style="margin-top:16px"><b style="color:var(--pine);font-size:.9rem">🎁 伴手禮想買排行</b><ul class="rank-list" id="topGifts"><li style="color:var(--mute)">去下方伴手禮區勾選想買的！</li></ul></div>
@@ -285,18 +285,16 @@ const mp=q=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponen
 
 /* ===== 行程 ===== */
 const DAYS=[
-{banner:'Day 1｜12/19 六',tab:'Day 1 (六)',title:'多雲轉雨・台北午餐、看海、酒廠、東門夜市',stops:[
+{banner:'Day 1｜12/19 六',tab:'Day 1 (六)',title:'多雲轉雨・台北午餐、入住、東門夜市',stops:[
 ['10:00','竹南出發','國道三號北上，約 80–90 分。','竹南交流道'],
 ['11:30','南港 LaLaport 接人','經貿二路，接完前往台北午餐（見下方投票）。','南港 LaLaport'],
-['12:15','台北午餐：四選一投票','欣葉小聚南港店／鳥以花香／四味軒／秦味館，地址、距離、招牌菜都在投票頁。','','lunch.html','🍽️ 前往午餐投票頁'],
-['14:00','午餐後上國五往宜蘭','週六下午雪隧可能車多，車程請以導航為準。','國道五號 南港系統交流道'],
-['15:30','外澳／烏石港／濕地散步','時間較緊，視車況縮短或略過；不進蘭陽博物館。','烏石港 頭城'],
-['16:30','酒廠擇一（見下方決策）','員山，兩家擇一；請先確認當日最後入場時間，來不及就改吉姆老爹。','金車噶瑪蘭威士忌酒廠'],
-['18:15','入住宜蘭采舍會館','自備牙刷牙膏，熱水輪流洗。','宜蘭縣五結鄉利成路二段2巷13號'],
-['19:00','東門夜市','首都炭烤、彭記蔥油餅、嘟好燒。','宜蘭東門夜市'],
+['12:15','台北午餐：投票選店（每人 2 票）','欣葉小聚南港店／鳥以花香／四味軒／秦味館，地址、距離、招牌菜都在投票頁。','','lunch.html','🍽️ 前往午餐投票頁'],
+['午餐後','台北自由時間','上國五前的時間自行安排。','南港 LaLaport'],
+['16:30','上國五往宜蘭（約 16:30–17:00）','週六傍晚雪隧南下車多，行車時間以導航為準，預估 18:30–19:00 才到民宿。','國道五號 南港系統交流道'],
+['19:00','入住宜蘭采舍會館','自備牙刷牙膏，熱水輪流洗。','宜蘭縣五結鄉利成路二段2巷13號'],
+['19:45','東門夜市','首都炭烤、彭記蔥油餅、嘟好燒。','宜蘭東門夜市'],
 ['22:00','深夜消夜','回程帶炭烤或鹹酥雞回民宿。','五結碳休今呷']],
-dec:{h:'🥃 酒廠擇一',a:['金車噶瑪蘭威士忌酒廠','導覽與品飲，風格精緻，適合拍照。','金車噶瑪蘭威士忌酒廠'],b:['吉姆老爹精釀啤酒工場','氣氛輕鬆，可喝精釀配餐。','吉姆老爹精釀啤酒工場']},
-tip:'國五提示：午餐改在台北後，約 14:00 才上國五，週六下午雪隧車流較大，抵達時間可能比預估晚；下午行程可縮短外澳或略過。週六下午鋒面接近、入夜轉雨，記得帶雨具。'},
+tip:'國五提示：16:30–17:00 才上國五，週六傍晚雪隧南下宜蘭車流大，抵達時間可能比預估更晚。若超過 20:00 才到，東門夜市可視情況改成直接休息、帶五結消夜；嘟好燒週六日只營業到 21:00，晚到可能吃不到。入夜轉雨，記得帶雨具。'},
 {banner:'Day 2｜12/20 日',tab:'Day 2 (日)',title:'濕冷・室內、海鮮、民宿耍廢',stops:[
 ['08:30','早餐：阿德早午餐／阿賢碳烤燒餅','月見滷肉飯、碳烤燒餅，離民宿最近。','五結阿德早午餐'],
 ['10:30','蘇澳廟口米粉羹＋花生湯油條','暖胃開場。','蘇澳廟口米粉羹'],
@@ -322,7 +320,7 @@ DAYS.forEach(d=>{
  const block=document.createElement('div');
  block.className='day-block';
  block.innerHTML='<div class="day-banner">'+d.banner+'</div><div class="day-subtitle">'+d.title+'</div><div class="tl">'+d.stops.map(s=>'<div class="stop"><div class="t">'+s[0]+'</div><b>'+s[1]+'</b><p>'+s[2]+'</p><a class="nav" target="_blank" rel="noopener" href="'+(s[4]||mp(s[3]))+'">'+(s[5]||'導航')+'</a></div>').join('')+'</div>'+
-  '<div class="dec"><h4>'+d.dec.h+'（點按鈕表決）</h4><div class="grid g2">'+[d.dec.a,d.dec.b].map(x=>'<div class="card"><h3>'+x[0]+'</h3><p>'+x[1]+'</p>'+voteHtml('choice',x[0],mp(x[2]))+'</div>').join('')+'</div></div><div class="note">'+d.tip+'</div>';
+  (d.dec?'<div class="dec"><h4>'+d.dec.h+'（點按鈕表決）</h4><div class="grid g2">'+[d.dec.a,d.dec.b].map(x=>'<div class="card"><h3>'+x[0]+'</h3><p>'+x[1]+'</p>'+voteHtml('choice',x[0],mp(x[2]))+'</div>').join('')+'</div></div>':'')+'<div class="note">'+d.tip+'</div>';
  pn.appendChild(block);
 });
 }
@@ -659,7 +657,7 @@ $('#copyTopBtn').onclick=async()=>{
   const list=Object.entries(map).sort((a,b)=>b[1].length-a[1].length);
   return title+'\n'+(list.length?list.map(([n,w],i)=>(i+1)+'. '+n+'（'+w.length+'票：'+w.join('、')+'）').join('\n'):'（尚無投票）');
  };
- const txt='🔥 宜蘭行投票結果統計\n\n'+fmt('choice','⚖️ 行程表決（午餐、酒廠等）')+'\n\n'+fmt('spot','📍 景點人氣排行')+'\n\n'+fmt('food','🍜 美食人氣排行')+'\n\n'+fmt('gift','🎁 伴手禮想買');
+ const txt='🔥 宜蘭行投票結果統計\n\n'+fmt('choice','⚖️ 行程表決')+'\n\n'+fmt('spot','📍 景點人氣排行')+'\n\n'+fmt('food','🍜 美食人氣排行')+'\n\n'+fmt('gift','🎁 伴手禮想買');
  try{await navigator.clipboard.writeText(txt);toast('已複製高票清單！')}
  catch(e){const t=document.createElement('textarea');t.value=txt;document.body.appendChild(t);t.select();document.execCommand('copy');t.remove();toast('已複製高票清單！')}
 };
@@ -693,7 +691,7 @@ if(sb){
 }
 
 /* ===== 行前清單 ===== */
-const PREP=['身分證／駕照','現金（大灶雞等只收現金）','雨具、防滑鞋','保暖外套（12/20、12/21 濕冷）','牙刷、牙膏（民宿不提供）','保冷袋（冷藏伴手禮）','手機行動電源、車充','週六午餐訂位（投票後的那家）','酒廠擇一並預約（如需）','確認各店公休日','桌遊：《誰是牛頭王 30 週年版》《拉密 6 人版》'];
+const PREP=['身分證／駕照','現金（大灶雞等只收現金）','雨具、防滑鞋','保暖外套（12/20、12/21 濕冷）','牙刷、牙膏（民宿不提供）','保冷袋（冷藏伴手禮）','手機行動電源、車充','週六午餐訂位（投票後的那家）','確認各店公休日','桌遊：《誰是牛頭王 30 週年版》《拉密 6 人版》'];
 const KEY='yilan2026_prep_';
 (function(){
  const box=$('#chkList');
