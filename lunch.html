@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>週六午餐投票｜宜蘭三天兩夜</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+:root{--paper:#f6f4ef;--card:#fff;--pine:#1a3642;--pine2:#2c5164;--amber:#c96a1b;--amber-l:#fbefe2;--ink:#1d2427;--mute:#5d686e;--line:#ddd8cb;--green:#245946;--green-l:#e6f2ec;--r:16px;--sh:0 6px 22px rgba(26,54,66,.08)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang TC","Microsoft JhengHei","Noto Sans TC",sans-serif;background:var(--paper);color:var(--ink);line-height:1.65;-webkit-font-smoothing:antialiased}
+a{color:var(--pine);text-decoration:none}
+h1,h2,h3{font-family:"Noto Serif TC","Songti TC",Georgia,serif;letter-spacing:.02em}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px}
+
+/* 頂部 */
+.top{background:linear-gradient(135deg,#102631,var(--pine) 60%,var(--pine2));color:#fff;padding:22px 0 26px;position:relative;overflow:hidden}
+.top::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 90% 10%,rgba(201,106,27,.35),transparent 50%);pointer-events:none}
+.top .wrap{position:relative;z-index:1}
+.back{display:inline-block;font-size:.88rem;color:#f2b273;margin-bottom:10px}
+.top h1{font-size:clamp(1.6rem,6vw,2.2rem);line-height:1.25}
+.top p{opacity:.9;font-size:.95rem;margin-top:6px}
+.timeline{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px;font-size:.82rem}
+.timeline span{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:3px 12px}
+.timeline .hl{background:var(--amber);border-color:var(--amber);font-weight:700}
+
+/* 投票身分列 */
+.vbar{position:sticky;top:0;z-index:20;background:rgba(246,244,239,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.vbar .wrap{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 16px;font-size:.88rem}
+.vbar b{color:var(--pine)}
+.pill{font-size:.78rem;color:var(--mute)}
+.sbtn{border:1px solid var(--line);background:#fff;color:var(--pine);border-radius:999px;padding:4px 12px;font:inherit;font-size:.82rem;cursor:pointer}
+
+/* 即時票數 */
+.live{margin:20px 0 6px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;box-shadow:var(--sh)}
+.live h2{font-size:1.05rem;color:var(--pine);margin-bottom:10px}
+.bar-row{margin-bottom:10px}
+.bar-row:last-child{margin-bottom:0}
+.bar-top{display:flex;justify-content:space-between;font-size:.92rem;font-weight:600}
+.bar-top .n{color:var(--amber)}
+.bar{height:9px;border-radius:99px;background:#efeae0;margin-top:4px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--amber),#e69a50);border-radius:99px;transition:width .4s}
+.who{font-size:.76rem;color:var(--mute);margin-top:3px}
+
+/* 餐廳卡片 */
+.opts{display:flex;flex-direction:column;gap:16px;margin:18px 0 28px}
+.opt{background:var(--card);border:2px solid transparent;border-radius:var(--r);box-shadow:var(--sh);overflow:hidden}
+.opt.mine{border-color:var(--amber)}
+.opt-h{padding:16px 18px 10px}
+.opt-h h3{font-size:1.25rem;color:var(--pine)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.chip{font-size:.76rem;border-radius:999px;padding:2px 10px;background:#eef1f3;color:var(--pine2)}
+.chip.star{background:var(--amber-l);color:var(--amber);font-weight:700}
+.chip.new{background:var(--green-l);color:var(--green)}
+.rows{padding:0 18px}
+.row{display:flex;gap:10px;padding:9px 0;border-top:1px dashed var(--line);font-size:.92rem}
+.row .k{flex:0 0 74px;color:var(--mute);font-size:.84rem}
+.row .v{flex:1;min-width:0}
+.row .v small{display:block;color:var(--mute);font-size:.82rem}
+.dish{display:flex;flex-wrap:wrap;gap:6px}
+.dish span{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:1px 9px;font-size:.85rem}
+.jar{margin:10px 18px 4px;background:var(--amber-l);border-radius:12px;padding:10px 14px;font-size:.9rem}
+.jar .t{display:flex;justify-content:space-between;align-items:center;font-weight:700;color:var(--amber);margin-bottom:2px}
+.jar .m{letter-spacing:2px;font-size:.95rem}
+.jar .m .off{opacity:.22;filter:grayscale(1)}
+.act{display:flex;gap:8px;padding:12px 18px 16px;flex-wrap:wrap}
+.vbtn{flex:1 1 150px;border:0;background:var(--pine);color:#fff;font:inherit;font-weight:700;padding:11px 14px;border-radius:12px;cursor:pointer}
+.vbtn.voted{background:var(--amber)}
+.lnk{flex:0 0 auto;border:1px solid var(--line);background:#fff;border-radius:12px;padding:10px 14px;font-size:.88rem;font-weight:600}
+.note{font-size:.8rem;color:var(--mute);margin:0 0 30px;line-height:1.55}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:var(--pine);color:#fff;padding:9px 18px;border-radius:99px;font-size:.9rem;opacity:0;transition:.25s;pointer-events:none;z-index:99}
+#toast.show{opacity:1;transform:translateX(-50%)}
+</style>
+</head>
+<body>
+
+<header class="top"><div class="wrap">
+<a class="back" href="index.html">← 回宜蘭行程頁</a>
+<h1>週六中午吃哪一家？</h1>
+<p>12/19（六）改在台北吃午餐，四家擇一，每人投一票，可以隨時改票。</p>
+<div class="timeline"><span>10:00 竹南出發</span><span>11:30 南港 LaLaport 接人</span><span class="hl">12:15 午餐</span><span>14:00 上國五往宜蘭</span></div>
+</div></header>
+
+<div class="vbar"><div class="wrap">
+<div>🙋 <b id="voterBadge">未設定</b> <span class="pill" id="syncStatus">🟡 連線雲端中...</span></div>
+<button class="sbtn" id="setVoterBtn">設定 / 切換暱稱</button>
+</div></div>
+
+<main class="wrap">
+<section class="live"><h2>🔥 目前票數</h2><div id="live"></div></section>
+<div class="opts" id="opts"></div>
+<p class="note">距離以 DREAM PLAZA（台北市信義區松高路 11 號，捷運市政府站）為基準，是用座標與市區路網推算的估計值，出發前請用 Google 地圖確認。營業時間、公休日與菜色可能調整，訂位時請再跟店家確認。「像甕仔雞程度」是依菜色描述做的個人判斷，不是店家說法。</p>
+</main>
+<div id="toast"></div>
+
+<script>
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('show'),1900)};
+const mp=q=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q);
+
+const OPTS=[
+{n:'欣葉小聚 南港店',tags:[['米其林必比登推介','star'],['台菜']],q:'欣葉小聚 南港店',tel:'02-2785-1819',
+ addr:'台北市南港區經貿二路 166 號（中國信託金融園區 A 棟 1 樓）',
+ dist:'開車約 20–30 分（直線約 5.5 km）',distSub:'捷運市政府→南港展覽館約 10 分，再步行 5–10 分；離 LaLaport 接人點步行約 5–10 分',
+ open:'每日 11:00–14:30、17:00–21:00',book:'建議先訂位',g:'Google 約 4.2（2,000+ 則）',
+ dish:['三杯Q彈豬腳','蛋煎干貝絲瓜','青龍皮皮挫','金沙中卷','青花椒鱸魚'],
+ chk:2,chkTxt:'有，但偏燻雞：甘蔗燻雞、油淋土雞腿、古早味濃雞湯，不是整隻甕烤。'},
+{n:'鳥以花香',tags:[['台菜／中式創意菜']],q:'鳥以花香 延吉街233巷3號',tel:'02-2325-0990',
+ addr:'台北市大安區延吉街 233 巷 3 號',
+ dist:'步行約 15–20 分，開車約 5–10 分（直線約 1.0 km）',distSub:'捷運市政府→國父紀念館（1 站），再步行約 7 分',
+ open:'每日 11:30–14:30、17:30–21:30',book:'建議先訂位，可請店家先留金牌脆皮雞',g:'Google 約 4.4（1,100+ 則）',
+ dish:['金牌脆皮雞','香蘋蝦鬆','香酥芋泥鴨','金沙南瓜','櫻花蝦堅果米糕'],
+ chk:3,chkTxt:'有，脆皮雞路線：招牌「金牌脆皮雞」皮薄酥脆，要趁熱吃，假日容易賣完。'},
+{n:'四味軒台菜餐廳',tags:[['2026/7 新開幕','new'],['台菜']],q:'四味軒台菜餐廳 敦化南路一段233巷32號',tel:'02-2731-8317',
+ addr:'台北市大安區敦化南路一段 233 巷 32 號 1 樓（近捷運忠孝敦化站）',
+ dist:'步行約 25 分，開車約 8–12 分（直線約 1.4 km）',distSub:'捷運市政府→忠孝敦化（2 站），再步行 3–5 分',
+ open:'每日 11:00–15:00、17:00–22:00',book:'建議先訂位；春雞、烤鴨需預訂',g:'Google 約 4.5（新店，評論還不多）',
+ dish:['手工麵包香料春雞','鹹豆漿麻婆手沖豆腐','蜜棗煨肉','魷魚螺肉蒜','鯧魚米粉湯'],
+ chk:4,chkTxt:'最像：「手工麵包香料春雞」靈感來自台南土窯雞，整隻春雞包進全麥麵包烘烤、桌邊剪開，每日限量 10 份，要先預訂。'},
+{n:'秦味館',tags:[['陝西／西北菜']],q:'秦味館 延吉街138巷2號',tel:'02-8771-3288',
+ addr:'台北市大安區延吉街 138 巷 2 號',
+ dist:'步行約 15–20 分，開車約 5–10 分（直線約 1.1 km）',distSub:'捷運市政府→國父紀念館（1 站），再步行約 5 分',
+ open:'11:30–14:30、17:30–21:30（週一公休，12/19 週六有營業）',book:'一定要訂位：假日只收電話訂位，手路菜要提前 1–2 天預訂',g:'Google 約 4.5（1,600+ 則）',
+ dish:['羊肉泡饃','新疆香酥羊肉串','酸嗆土豆絲','蒙古炸奶豆腐','陝北泡椒魚'],
+ chk:1,chkTxt:'沒有甕仔雞類型，最接近的是風酥雞（雞腿肉包蔥酥炸）和芋泥雞。'}
+];
+
+const SUPABASE_URL='https://gqencqbjrrrmsxseaxyg.supabase.co';
+const SUPABASE_KEY='sb_publishable_V3YEeavWF068zDh6hl852A_1HYW9Cz7';
+const sb=(window.supabase&&window.supabase.createClient)?window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY):null;
+const VOTER_KEY='yilan2026_voter_name';
+const TYPE='choice';
+const NAMES=OPTS.map(o=>o.n);
+let voter='';
+try{voter=localStorage.getItem(VOTER_KEY)||''}catch(e){}
+let votes=[];
+
+function setVoter(name){voter=name;try{localStorage.setItem(VOTER_KEY,voter)}catch(e){}render()}
+function ensureVoter(){
+ if(voter)return voter;
+ const name=(prompt('請輸入你的暱稱（會自動記住，大家才看得到是誰投的）：')||'').trim().slice(0,20);
+ if(!name)return '';
+ setVoter(name);toast('歡迎 '+name);return name;
+}
+$('#setVoterBtn').onclick=()=>{
+ const name=(prompt('輸入或切換你的投票暱稱：',voter)||'').trim().slice(0,20);
+ if(name){setVoter(name);toast('已切換為：'+name)}
+};
+
+const lunchVotes=()=>votes.filter(v=>v.item_type===TYPE&&NAMES.includes(v.item_name));
+const votersOf=n=>lunchVotes().filter(v=>v.item_name===n).map(v=>v.voter_name);
+
+function render(){
+ $('#voterBadge').textContent=voter||'未設定（投票時會詢問）';
+ const total=lunchVotes().length;
+ const myPick=voter?(lunchVotes().find(v=>v.voter_name===voter)||{}).item_name:'';
+ const max=Math.max(1,...NAMES.map(n=>votersOf(n).length));
+ $('#live').innerHTML=NAMES.map(n=>{
+  const w=votersOf(n);
+  return '<div class="bar-row"><div class="bar-top"><span>'+esc(n)+'</span><span class="n">'+w.length+' 票</span></div><div class="bar"><i style="width:'+(w.length/max*100)+'%"></i></div>'+(w.length?'<div class="who">🙋 '+w.map(esc).join('、')+'</div>':'')+'</div>';
+ }).join('')+(total?'':'<div class="who" style="margin-top:8px">還沒有人投票，往下看看四家再選。</div>');
+
+ $('#opts').innerHTML=OPTS.map((o,i)=>{
+  const mine=myPick===o.n;
+  const meter=[1,2,3,4].map(k=>'<span class="'+(k<=o.chk?'':'off')+'">🐔</span>').join('');
+  const rows=[
+   ['📍 地址','<b>'+esc(o.addr)+'</b>'],
+   ['🚇 距離',esc(o.dist)+'<small>'+esc(o.distSub)+'</small>'],
+   ['🕒 時間',esc(o.open)],
+   ['📞 訂位',esc(o.book)+'<small><a href="tel:'+o.tel.replace(/-/g,'')+'">'+esc(o.tel)+'</a></small>'],
+   ['⭐ 評價',esc(o.g)],
+   ['🍽️ 招牌','<div class="dish">'+o.dish.map(d=>'<span>'+esc(d)+'</span>').join('')+'</div>']
+  ].map(r=>'<div class="row"><div class="k">'+r[0]+'</div><div class="v">'+r[1]+'</div></div>').join('');
+  const chips=o.tags.map(t=>'<span class="chip '+(t[1]||'')+'">'+esc(t[0])+'</span>').join('');
+  return '<article class="opt'+(mine?' mine':'')+'"><div class="opt-h"><h3>'+esc(o.n)+'</h3><div class="chips">'+chips+'</div></div>'+
+   '<div class="rows">'+rows+'</div>'+
+   '<div class="jar"><div class="t"><span>有沒有類似甕仔雞？</span><span class="m">'+meter+'</span></div>'+esc(o.chkTxt)+'</div>'+
+   '<div class="act"><button class="vbtn'+(mine?' voted':'')+'" data-i="'+i+'">'+(mine?'❤️ 我投這家（再按取消）':'👍 投這家')+'</button><a class="lnk" target="_blank" rel="noopener" href="'+mp(o.q)+'">導航</a></div></article>';
+ }).join('');
+ document.querySelectorAll('.vbtn').forEach(b=>b.onclick=()=>vote(OPTS[+b.dataset.i].n));
+}
+
+async function vote(name){
+ const who=ensureVoter();
+ if(!who)return;
+ if(!sb){toast('目前為離線模式，無法同步雲端');return}
+ const mine=lunchVotes().filter(v=>v.voter_name===who);
+ const already=mine.some(v=>v.item_name===name);
+ // 單選：先清掉自己在這四家裡的舊票
+ const olds=mine.map(v=>v.item_name);
+ votes=votes.filter(v=>!(v.item_type===TYPE&&v.voter_name===who&&NAMES.includes(v.item_name)));
+ if(!already)votes.push({item_type:TYPE,item_name:name,voter_name:who});
+ render();
+ try{
+  for(const old of olds){
+   const {error}=await sb.from('trip_votes').delete().eq('item_type',TYPE).eq('item_name',old).eq('voter_name',who);
+   if(error)throw error;
+  }
+  if(!already){
+   const {error}=await sb.from('trip_votes').insert({item_type:TYPE,item_name:name,voter_name:who});
+   if(error)throw error;
+   toast('已投給：'+name);
+  }else{toast('已取消投票')}
+ }catch(e){toast('操作失敗：'+(e.message||e));load()}
+}
+
+async function load(){
+ if(!sb){$('#syncStatus').textContent='⚪ 離線';render();return}
+ try{
+  const {data,error}=await sb.from('trip_votes').select('*');
+  if(error)throw error;
+  votes=data||[];
+  $('#syncStatus').textContent='🟢 即時同步中';
+ }catch(e){$('#syncStatus').textContent='🟠 連線異常'}
+ render();
+}
+render();load();
+if(sb){
+ sb.channel('lunch-live').on('postgres_changes',{event:'*',schema:'public',table:'trip_votes'},()=>load()).subscribe();
+}
+</script>
+</body>
+</html>
