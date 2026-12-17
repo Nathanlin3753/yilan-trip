@@ -98,7 +98,7 @@ h1,h2,h3{font-family:"Noto Serif TC","Songti TC",Georgia,serif;letter-spacing:.0
 <a class="back" href="index.html">← 回宜蘭行程頁</a>
 <h1>週六中午吃哪一家？</h1>
 <p>12/19（六）改在台北吃午餐，四家選你想吃的，每人最多投 2 票，可以隨時改票。</p>
-<div class="timeline"><span>10:00 竹南出發</span><span>11:30 南港 LaLaport 接人</span><span class="hl">12:15 午餐</span><span>16:30–17:00 上國五往宜蘭</span></div>
+<div class="timeline"><span>10:00 竹南出發</span><span>11:30 南港 LaLaport 接人</span><span class="hl">12:15 午餐</span><span>14:00 有人要到 DREAM PLAZA</span><span>16:30–17:00 上國五往宜蘭</span></div>
 </div></header>
 
 <div class="vbar"><div class="wrap">
@@ -131,25 +131,25 @@ const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('show');clea
 const mp=q=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q);
 
 const OPTS=[
-{n:'欣葉小聚 南港店',tags:[['米其林必比登推介','star'],['台菜']],q:'欣葉小聚 南港店',tel:'02-2785-1819',
+{n:'欣葉小聚 南港店',toDP:'開車約 20–30 分；捷運（南港展覽館→市政府）加步行約 25–30 分；不建議走路（約 60 分以上）',tags:[['米其林必比登推介','star'],['台菜']],q:'欣葉小聚 南港店',tel:'02-2785-1819',
  addr:'台北市南港區經貿二路 166 號（中國信託金融園區 A 棟 1 樓）',
  dist:'開車約 20–30 分（直線約 5.5 km）',distSub:'捷運市政府→南港展覽館約 10 分，再步行 5–10 分；離 LaLaport 接人點步行約 5–10 分',
  open:'每日 11:00–14:30、17:00–21:00',book:'建議先訂位',g:'Google 約 4.2（2,000+ 則）',
  dish:['三杯Q彈豬腳','蛋煎干貝絲瓜','青龍皮皮挫','金沙中卷','青花椒鱸魚'],
  menu:[['📄 官方菜單 PDF（2026/1 版）','https://www.shinyeh.com.tw/UploadFolder/upload/files/%E6%AC%A3%E8%91%89%E5%B0%8F%E8%81%9A%E5%A4%A7%E8%8F%9C%E5%96%AE_20260123.pdf'],['📷 菜單與餐點照片（Fonfood）','https://www.fonfood.com/store/7064204']],chk:2,chkTxt:'有，但偏燻雞：甘蔗燻雞、油淋土雞腿、古早味濃雞湯，不是整隻甕烤。'},
-{n:'鳥以花香',tags:[['台菜／中式創意菜']],q:'鳥以花香 延吉街233巷3號',tel:'02-2325-0990',
+{n:'鳥以花香',toDP:'步行約 15–20 分；開車約 5–10 分；捷運（國父紀念館→市政府）加步行約 15–20 分',tags:[['台菜／中式創意菜']],q:'鳥以花香 延吉街233巷3號',tel:'02-2325-0990',
  addr:'台北市大安區延吉街 233 巷 3 號',
  dist:'步行約 15–20 分，開車約 5–10 分（直線約 1.0 km）',distSub:'捷運市政府→國父紀念館（1 站），再步行約 7 分',
  open:'每日 11:30–14:30、17:30–21:30',book:'建議先訂位，可請店家先留金牌脆皮雞',g:'Google 約 4.4（1,100+ 則）',
  dish:['金牌脆皮雞','香蘋蝦鬆','香酥芋泥鴨','金沙南瓜','櫻花蝦堅果米糕'],
  menu:[['📷 菜單與價位（menufans）','https://menufans.com/zh-HK/place/niao-yi-hua-xiang-019b97bb90697e05abfb5a0c71265a9b'],['📘 官方 Facebook（最新公告）','https://www.facebook.com/199300120092181']],chk:3,chkTxt:'有，脆皮雞路線：招牌「金牌脆皮雞」皮薄酥脆，要趁熱吃，假日容易賣完。'},
-{n:'四味軒台菜餐廳',tags:[['2026/7 新開幕','new'],['台菜']],q:'四味軒台菜餐廳 敦化南路一段233巷32號',tel:'02-2731-8317',
+{n:'四味軒台菜餐廳',toDP:'步行約 25 分；開車約 8–12 分；捷運（忠孝敦化→市政府）加步行約 15–20 分',tags:[['2026/7 新開幕','new'],['台菜']],q:'四味軒台菜餐廳 敦化南路一段233巷32號',tel:'02-2731-8317',
  addr:'台北市大安區敦化南路一段 233 巷 32 號 1 樓（近捷運忠孝敦化站）',
  dist:'步行約 25 分，開車約 8–12 分（直線約 1.4 km）',distSub:'捷運市政府→忠孝敦化（2 站），再步行 3–5 分',
  open:'每日 11:00–15:00、17:00–22:00',book:'建議先訂位；春雞、烤鴨需預訂',g:'Google 約 4.5（新店，評論還不多）',
  dish:['手工麵包香料春雞','鹹豆漿麻婆手沖豆腐','蜜棗煨肉','魷魚螺肉蒜','鯧魚米粉湯'],
  menu:[['🖼️ 官方線上菜單（附圖）','https://shop.ichefpos.com/store/il6F_kQp/ordering'],['📷 菜單照片（2026/7 下載版）','https://blueice.tw/savique-taipei-eastern/']],chk:4,chkTxt:'最像：「手工麵包香料春雞」靈感來自台南土窯雞，整隻春雞包進全麥麵包烘烤、桌邊剪開，每日限量 10 份，要先預訂。'},
-{n:'秦味館',tags:[['陝西／西北菜']],q:'秦味館 延吉街138巷2號',tel:'02-8771-3288',
+{n:'秦味館',toDP:'步行約 15–20 分；開車約 5–10 分；捷運（國父紀念館→市政府）加步行約 15 分',tags:[['陝西／西北菜']],q:'秦味館 延吉街138巷2號',tel:'02-8771-3288',
  addr:'台北市大安區延吉街 138 巷 2 號',
  dist:'步行約 15–20 分，開車約 5–10 分（直線約 1.1 km）',distSub:'捷運市政府→國父紀念館（1 站），再步行約 5 分',
  open:'11:30–14:30、17:30–21:30（週一公休，12/19 週六有營業）',book:'一定要訂位：假日只收電話訂位，手路菜要提前 1–2 天預訂',g:'Google 約 4.5（1,600+ 則）',
@@ -199,6 +199,7 @@ function render(){
   const mine=myPicks.includes(o.n);
   const meter=[1,2,3,4].map(k=>'<span class="'+(k<=o.chk?'':'off')+'">🐔</span>').join('');
   const rows=[
+   ['🛍️ 到 DREAM PLAZA','<b>'+esc(o.toDP)+'</b><small>14:00 要到的人，12:15 開吃的話最晚 13:15–13:30 離席；估算，週六路上人車多</small>'],
    ['📍 地址','<b>'+esc(o.addr)+'</b>'],
    ['🚇 距離',esc(o.dist)+'<small>'+esc(o.distSub)+'</small>'],
    ['🕒 時間',esc(o.open)],
