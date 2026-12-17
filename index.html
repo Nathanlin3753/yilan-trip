@@ -582,9 +582,9 @@ function renderRankings(){
 
 function renderProposals(){
  const el=$('#propList');
- if(!proposals.length){el.innerHTML='<div class="empty" style="padding:16px">目前還沒有新提議，當第一個出點子的人！</div>';return}
+ if(!proposals.filter(p=>p.item_type!=='lunch').length){el.innerHTML='<div class="empty" style="padding:16px">目前還沒有新提議，當第一個出點子的人！</div>';return}
  const tagMap={spot:'📍 景點',food:'🍜 美食',idea:'💬 點子'};
- el.innerHTML=proposals.map(p=>{
+ el.innerHTML=proposals.filter(p=>p.item_type!=='lunch').map(p=>{
   const key='#'+p.id+' '+p.title;
   const list=getVoters('proposal',key);
   const mine=voter&&list.includes(voter);
