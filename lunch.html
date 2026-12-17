@@ -96,7 +96,7 @@ h1,h2,h3{font-family:"Noto Serif TC","Songti TC",Georgia,serif;letter-spacing:.0
 <header class="top"><div class="wrap">
 <a class="back" href="index.html">← 回宜蘭行程頁</a>
 <h1>週六中午吃哪一家？</h1>
-<p>12/19（六）改在台北吃午餐，四家擇一，每人投一票，可以隨時改票。</p>
+<p>12/19（六）改在台北吃午餐，四家選你想吃的，每人最多投 2 票，可以隨時改票。</p>
 <div class="timeline"><span>10:00 竹南出發</span><span>11:30 南港 LaLaport 接人</span><span class="hl">12:15 午餐</span><span>14:00 上國五往宜蘭</span></div>
 </div></header>
 
@@ -161,6 +161,7 @@ const SUPABASE_KEY='sb_publishable_V3YEeavWF068zDh6hl852A_1HYW9Cz7';
 const sb=(window.supabase&&window.supabase.createClient)?window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY):null;
 const VOTER_KEY='yilan2026_voter_name';
 const TYPE='choice';
+const MAX=2;
 const NAMES=OPTS.map(o=>o.n);
 let voter='';
 try{voter=localStorage.getItem(VOTER_KEY)||''}catch(e){}
@@ -183,9 +184,10 @@ const lunchVotes=()=>votes.filter(v=>v.item_type===TYPE&&NAMES.includes(v.item_n
 const votersOf=n=>lunchVotes().filter(v=>v.item_name===n).map(v=>v.voter_name);
 
 function render(){
- $('#voterBadge').textContent=voter||'未設定（投票時會詢問）';
+ const mineN=voter?lunchVotes().filter(v=>v.voter_name===voter).length:0;
+ $('#voterBadge').textContent=voter?(voter+'・已投 '+mineN+'/'+MAX+' 票'):'未設定（投票時會詢問）';
  const total=lunchVotes().length;
- const myPick=voter?(lunchVotes().find(v=>v.voter_name===voter)||{}).item_name:'';
+ const myPicks=voter?lunchVotes().filter(v=>v.voter_name===voter).map(v=>v.item_name):[];
  const max=Math.max(1,...NAMES.map(n=>votersOf(n).length));
  $('#live').innerHTML=NAMES.map(n=>{
   const w=votersOf(n);
@@ -193,7 +195,7 @@ function render(){
  }).join('')+(total?'':'<div class="who" style="margin-top:8px">還沒有人投票，往下看看四家再選。</div>');
 
  $('#opts').innerHTML=OPTS.map((o,i)=>{
-  const mine=myPick===o.n;
+  const mine=myPicks.includes(o.n);
   const meter=[1,2,3,4].map(k=>'<span class="'+(k<=o.chk?'':'off')+'">🐔</span>').join('');
   const rows=[
    ['📍 地址','<b>'+esc(o.addr)+'</b>'],
@@ -207,7 +209,7 @@ function render(){
   return '<article class="opt'+(mine?' mine':'')+'"><div class="opt-h"><h3>'+esc(o.n)+'</h3><div class="chips">'+chips+'</div></div>'+
    '<div class="rows">'+rows+'</div>'+
    '<div class="jar"><div class="t"><span>有沒有類似甕仔雞？</span><span class="m">'+meter+'</span></div>'+esc(o.chkTxt)+'</div>'+
-   '<div class="act"><button class="vbtn'+(mine?' voted':'')+'" data-i="'+i+'">'+(mine?'❤️ 我投這家（再按取消）':'👍 投這家')+'</button><a class="lnk" target="_blank" rel="noopener" href="'+mp(o.q)+'">導航</a></div></article>';
+   '<div class="act"><button class="vbtn'+(mine?' voted':'')+'" data-i="'+i+'">'+(mine?'❤️ 我投這家（再按取消）':'👍 投這家'+(myPicks.length>=MAX?'（已投滿 '+MAX+' 票）':''))+'</button><a class="lnk" target="_blank" rel="noopener" href="'+mp(o.q)+'">導航</a></div></article>';
  }).join('');
  document.querySelectorAll('.vbtn').forEach(b=>b.onclick=()=>vote(OPTS[+b.dataset.i].n));
  renderRecs();
@@ -274,21 +276,20 @@ async function vote(name){
  if(!sb){toast('目前為離線模式，無法同步雲端');return}
  const mine=lunchVotes().filter(v=>v.voter_name===who);
  const already=mine.some(v=>v.item_name===name);
- // 單選：先清掉自己在這四家裡的舊票
- const olds=mine.map(v=>v.item_name);
- votes=votes.filter(v=>!(v.item_type===TYPE&&v.voter_name===who&&NAMES.includes(v.item_name)));
- if(!already)votes.push({item_type:TYPE,item_name:name,voter_name:who});
+ if(!already&&mine.length>=MAX){toast('最多投 '+MAX+' 票，請先取消其中一家');return}
+ if(already){votes=votes.filter(v=>!(v.item_type===TYPE&&v.voter_name===who&&v.item_name===name))}
+ else{votes.push({item_type:TYPE,item_name:name,voter_name:who})}
  render();
  try{
-  for(const old of olds){
-   const {error}=await sb.from('trip_votes').delete().eq('item_type',TYPE).eq('item_name',old).eq('voter_name',who);
+  if(already){
+   const {error}=await sb.from('trip_votes').delete().eq('item_type',TYPE).eq('item_name',name).eq('voter_name',who);
    if(error)throw error;
-  }
-  if(!already){
+   toast('已取消投票');
+  }else{
    const {error}=await sb.from('trip_votes').insert({item_type:TYPE,item_name:name,voter_name:who});
    if(error)throw error;
-   toast('已投給：'+name);
-  }else{toast('已取消投票')}
+   toast('已投給：'+name+'（'+(mine.length+1)+'/'+MAX+'）');
+  }
  }catch(e){toast('操作失敗：'+(e.message||e));load()}
 }
 
